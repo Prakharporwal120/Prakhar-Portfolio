@@ -1,0 +1,205 @@
+import { useState } from 'react';
+import { ArrowUp, Check, Copy, Download, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import { MagneticButton } from './MagneticButton';
+import { SectionReveal } from './SectionReveal';
+
+export function ContactFooterSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <section
+      id="contact"
+      className="relative pt-24 sm:pt-32 pb-12 bg-gradient-to-b from-[#0B1020] via-[#0E1324] to-[#111318] text-white overflow-hidden"
+    >
+      {/* Subtle violet and electric blue ambient lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/3 w-[520px] h-[520px] rounded-full bg-[#8B5CF6]/20 blur-[140px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-1/4 w-[420px] h-[420px] rounded-full bg-[#3B82F6]/18 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-16 sm:pb-20 border-b border-white/10">
+          <SectionReveal className="lg:col-span-7 space-y-6">
+            <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#67E8F9] font-medium">
+              08 · Let&apos;s Connect
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08]">
+              Have an Interesting Problem to Solve?
+              <br />
+              <span className="bg-gradient-to-r from-[#A78BFA] via-[#67E8F9] to-[#3B82F6] bg-clip-text text-transparent">
+                Let&apos;s Build Something Intelligent.
+              </span>
+            </h2>
+            <p className="max-w-xl text-base sm:text-lg text-white/70 leading-relaxed">
+              Open to AI/ML engineering roles, agentic AI collaborations, and full-stack product
+              engineering opportunities.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <MagneticButton
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] text-white px-6 py-3.5 text-sm sm:text-base font-medium shadow-glow hover:opacity-95 transition-opacity"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send Email</span>
+              </MagneticButton>
+
+              <MagneticButton
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/15 text-white px-5 py-3.5 text-sm sm:text-base font-medium hover:bg-white/15 transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#67E8F9]" />
+                    <span className="text-[#67E8F9]">Email Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-white/75" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </MagneticButton>
+
+              <MagneticButton
+                href={PROFILE.resumePath}
+                download={PROFILE.resumeFileName}
+                className="inline-flex items-center gap-2 rounded-full bg-white text-[#0B1020] px-5 py-3.5 text-sm font-medium hover:bg-[#EEEAFE] transition-colors"
+              >
+                <Download className="w-4 h-4 text-[#8B5CF6]" />
+                <span>Resume PDF</span>
+              </MagneticButton>
+            </div>
+          </SectionReveal>
+
+          {/* Direct Contact Card */}
+          <SectionReveal delay={0.12} className="lg:col-span-5">
+            <div className="rounded-3xl border border-white/12 bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 space-y-5 shadow-2xl">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="flex items-start gap-3.5 group"
+              >
+                <div className="h-10 w-10 rounded-2xl bg-white/8 border border-white/10 flex items-center justify-center text-[#67E8F9] shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-wider text-white/45">Email</p>
+                  <p className="text-sm sm:text-base font-medium text-white group-hover:text-[#67E8F9] transition-colors break-all">
+                    {PROFILE.email}
+                  </p>
+                </div>
+              </a>
+
+              <a href="tel:+917820098039" className="flex items-start gap-3.5 group">
+                <div className="h-10 w-10 rounded-2xl bg-white/8 border border-white/10 flex items-center justify-center text-[#A78BFA] shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-wider text-white/45">Phone</p>
+                  <p className="text-sm sm:text-base font-medium text-white group-hover:text-[#A78BFA] transition-colors">
+                    {PROFILE.phone}
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-2xl bg-white/8 border border-white/10 flex items-center justify-center text-[#3B82F6] shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-wider text-white/45">Location</p>
+                  <p className="text-sm sm:text-base font-medium text-white/85">{PROFILE.location}</p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-white/10 flex flex-wrap gap-3">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+                >
+                  <Linkedin className="w-4 h-4 text-[#67E8F9]" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </SectionReveal>
+        </div>
+
+        {/* Minimal Footer */}
+        <footer className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
+          <p>
+            © {currentYear} Designed &amp; Built by <span className="text-white font-medium">Prakhar Porwal</span>
+          </p>
+
+          <div className="flex items-center gap-5">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <Github className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <Linkedin className="w-4 h-4" />
+              <span>LinkedIn</span>
+            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white px-3.5 py-1.5 text-xs font-medium transition-colors"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
+}

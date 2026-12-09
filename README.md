@@ -6,6 +6,7 @@
 
 *Building Intelligent Systems. Engineering What's Next.*
 
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://prakhar-portfolio-ecru.vercel.app/#/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -13,7 +14,7 @@
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 
-[GitHub](https://github.com/Prakharporwal120) · [LinkedIn](https://www.linkedin.com/in/prakhar-porwal-12a1b334b) · [LeetCode](https://leetcode.com/u/_prakhar_porwal_/) · [Email](mailto:porwalprakhar98@gmail.com)
+[Live Portfolio](https://prakhar-portfolio-ecru.vercel.app/#/) · [GitHub](https://github.com/Prakharporwal120) · [LinkedIn](https://www.linkedin.com/in/prakhar-porwal-12a1b334b) · [LeetCode](https://leetcode.com/u/_prakhar_porwal_/) · [Email](mailto:porwalprakhar98@gmail.com)
 
 </div>
 
@@ -161,6 +162,8 @@ npm run preview
 ---
 
 ## Deployment
+
+**Live URL:** [https://prakhar-portfolio-ecru.vercel.app/#/](https://prakhar-portfolio-ecru.vercel.app/#/)
 
 The production bundle (`dist/`) is static and deploys cleanly to **Vercel**, **Netlify**, or **Cloudflare Pages**:
 

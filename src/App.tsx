@@ -7,6 +7,7 @@ import { AboutSection } from './components/AboutSection';
 import { AboutPage } from './components/AboutPage';
 import { AIShowcaseSection } from './components/AIShowcaseSection';
 import { SkillsSection } from './components/SkillsSection';
+import { SkillsPage } from './components/SkillsPage';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { EducationSection } from './components/EducationSection';
@@ -52,7 +53,7 @@ export function App() {
 
   const currentIdx = NAV_ITEMS.findIndex((item) => item.id === activePage);
   const nextItem = currentIdx >= 0 ? NAV_ITEMS[(currentIdx + 1) % NAV_ITEMS.length] : NAV_ITEMS[0];
-  const isLightPage = activePage === 'about';
+  const isLightPage = activePage === 'about' || activePage === 'skills';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
@@ -177,8 +178,8 @@ export function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                {renderStandaloneTopBar('Skills')}
-                <SkillsSection />
+                {renderStandaloneTopBar('Skills & Stack')}
+                <SkillsPage onNavigate={navigateTo} />
                 {renderStandaloneBottomNav()}
               </motion.div>
             )}

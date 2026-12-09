@@ -36,7 +36,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isLightPage = activePage === 'about';
+  const isLightPage = activePage === 'about' || activePage === 'skills';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);

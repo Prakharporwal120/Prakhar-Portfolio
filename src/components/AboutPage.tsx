@@ -274,29 +274,41 @@ export function AboutPage() {
         </svg>
 
         {/* Dark Torn Paper Strip */}
-        <div className="relative bg-[#101013] text-white py-6 sm:py-10 overflow-hidden">
+        <div className="relative bg-[#101013] text-white pt-6 sm:pt-10 pb-0 overflow-hidden">
           {/* Subtle crumpled shadow wash */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,25,36,0.18),transparent_65%)]"
           />
 
-          {/* Bold White Marquee Backdrop Name */}
+          {/* Smooth Infinite Sliding White Marquee Backdrop Name */}
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+            className="pointer-events-none select-none absolute inset-0 flex items-center overflow-hidden"
           >
-            <div className="flex items-center gap-8 whitespace-nowrap opacity-95">
-              <span
-                className="uppercase tracking-tight text-white"
-                style={{
-                  fontFamily: "'Bebas Neue', 'Anton', Impact, sans-serif",
-                  fontSize: 'clamp(3.4rem, 9vw, 7.2rem)',
-                }}
-              >
-                PRAKHAR PORWAL ✶ ✦ PRAKHAR PORWAL ✶ ✦
-              </span>
-            </div>
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { x: ['0%', '-50%'] }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : { duration: 22, repeat: Infinity, ease: 'linear' }
+              }
+              className="flex w-max shrink-0 items-center whitespace-nowrap opacity-95 will-change-transform"
+            >
+              {[0, 1].map((track) => (
+                <div key={track} className="flex items-center gap-10 pr-10 shrink-0">
+                  <span
+                    className="uppercase tracking-tight text-white"
+                    style={{
+                      fontFamily: "'Bebas Neue', 'Anton', Impact, sans-serif",
+                      fontSize: 'clamp(3.4rem, 9vw, 7.2rem)',
+                    }}
+                  >
+                    PRAKHAR PORWAL ✶ ✦ PRAKHAR PORWAL ✶ ✦
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
 
           {/* Centerpiece 1st Photo (from Home) with jagged crimson cutout sticker outline */}
@@ -308,7 +320,7 @@ export function AboutPage() {
               transition={{ duration: 0.6 }}
               src="/prakhar-hero.png"
               alt="Prakhar Porwal cutout portrait"
-              className="w-[230px] sm:w-[290px] md:w-[320px] h-auto object-contain select-none -my-4 sm:-my-6"
+              className="w-[240px] sm:w-[300px] md:w-[330px] h-auto object-contain select-none -mb-6 sm:-mb-8"
               style={{
                 filter: 'url(#crimson-cutout-outline) drop-shadow(0 18px 28px rgba(0,0,0,0.65))',
               }}
@@ -316,11 +328,11 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Bottom Jagged Torn Paper Edge */}
+        {/* Bottom Jagged Torn Paper Edge overlapping cleanly over lower edge */}
         <svg
           viewBox="0 0 1440 56"
           preserveAspectRatio="none"
-          className="block w-full h-10 sm:h-14 text-[#101013] -mt-px"
+          className="relative z-20 block w-full h-10 sm:h-14 text-[#101013] -mt-px"
           aria-hidden="true"
         >
           <polygon

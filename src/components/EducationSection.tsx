@@ -8,7 +8,7 @@ export function EducationSection() {
       id="education"
       className="relative py-20 sm:py-24 bg-[#08080A] text-white border-t border-white/8"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal className="max-w-2xl mb-12">
           <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E] font-semibold">
             06 · Education

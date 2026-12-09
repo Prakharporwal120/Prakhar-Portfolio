@@ -65,7 +65,7 @@ export function AIShowcaseSection({ theme = 'dark' }: AIShowcaseSectionProps) {
         </>
       )}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal className="max-w-3xl mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#E51924] font-semibold">
             <Network className="w-3.5 h-3.5" />

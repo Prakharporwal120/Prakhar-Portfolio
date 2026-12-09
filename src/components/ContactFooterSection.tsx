@@ -37,7 +37,7 @@ export function ContactFooterSection() {
         className="pointer-events-none absolute inset-0 bg-grid-dark opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-16 sm:pb-20 border-b border-white/10">
           <SectionReveal className="lg:col-span-7 space-y-6">
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E] font-semibold">

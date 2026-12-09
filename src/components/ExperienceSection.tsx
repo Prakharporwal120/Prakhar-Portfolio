@@ -12,7 +12,7 @@ export function ExperienceSection({ onOpenPage }: ExperienceSectionProps) {
       id="experience"
       className="relative py-20 sm:py-28 bg-[#08080A] text-white border-t border-white/8"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal className="max-w-2xl mb-14 sm:mb-16">
           <div className="flex items-center gap-4">
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E] font-semibold">

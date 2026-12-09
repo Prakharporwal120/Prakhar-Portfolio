@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -96,6 +96,135 @@ interface ExperiencePageProps {
   onNavigate: (page: PageId) => void;
 }
 
+function WarmSilkCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId = 0;
+    let width = (canvas.width = canvas.offsetWidth);
+    let height = (canvas.height = canvas.offsetHeight);
+    let phase = 0;
+    const pointer = { x: -9999, y: -9999 };
+
+    const dots = Array.from({ length: width < 768 ? 16 : 30 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      r: 1.5 + Math.random() * 1.6,
+    }));
+
+    const onResize = () => {
+      if (!canvas) return;
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    };
+
+    const onMouseLeave = () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    };
+
+    window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mouseleave', onMouseLeave);
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      phase += 0.008;
+
+      // Flowing champagne-gold silk contour waves
+      const waveCount = 5;
+      for (let w = 0; w < waveCount; w++) {
+        ctx.beginPath();
+        const baseY = height * (0.22 + w * 0.16);
+        const amp = 22 + w * 6;
+        const freq = 0.0024 + w * 0.0004;
+        for (let x = 0; x <= width; x += 24) {
+          const y =
+            baseY +
+            Math.sin(x * freq + phase + w * 0.9) * amp +
+            Math.cos(x * freq * 0.6 - phase * 0.7) * (amp * 0.45);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle =
+          w % 2 === 0 ? 'rgba(180, 83, 9, 0.09)' : 'rgba(217, 119, 6, 0.075)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+
+      // Warm bronze kinetic constellation nodes
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(180, 83, 9, 0.2)';
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(180, 83, 9, ${0.1 * (1 - dist / 140)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+
+        const pdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+        if (pdist < 165) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = `rgba(217, 119, 6, ${0.24 * (1 - pdist / 165)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    draw();
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseleave', onMouseLeave);
+    };
+  }, [shouldReduceMotion]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 w-full h-full z-0"
+    />
+  );
+}
+
 export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
   const [filterTrack, setFilterTrack] = useState<'All' | 'AI / ML' | 'Frontend'>('All');
   const [filterMode, setFilterMode] = useState<'All' | 'Hybrid' | 'Remote'>('All');
@@ -144,6 +273,9 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
 
   return (
     <div className="relative min-h-screen bg-[#FAF6EE] text-[#1C1917] overflow-hidden">
+      {/* Interactive Warm Silk Contour Waves & Bronze Constellation Backdrop */}
+      <WarmSilkCanvas />
+
       {/* Warm Cream, Sand & White Atmospheric Washes */}
       <div
         aria-hidden="true"
@@ -159,7 +291,7 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_88%)]"
+        className="pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_88%)]"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px)',
@@ -167,7 +299,7 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-20">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-20">
         {/* Top Cream & White Editorial Header with Interactive 3D Warm Sculpture */}
         <SectionReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-10 border-b border-stone-900/10">
@@ -190,7 +322,7 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
               </p>
 
               {/* Verified Metrics Row */}
-              <div className="grid grid-cols-3 gap-3 max-w-md pt-1">
+              <div className="grid grid-cols-3 gap-3 max-w-lg pt-1">
                 <div className="rounded-2xl bg-white border border-stone-200/90 px-4 py-3 shadow-sm">
                   <p className="font-display text-2xl sm:text-3xl font-bold text-[#B45309]">03</p>
                   <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-stone-500 mt-0.5">
@@ -206,7 +338,7 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[#1C1917] text-[#FAF6EE] px-4 py-3 shadow-sm">
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#FBBF24]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#FBBF24] whitespace-nowrap">
                     2025–26
                   </p>
                   <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-stone-300 mt-0.5">

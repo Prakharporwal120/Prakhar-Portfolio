@@ -30,7 +30,7 @@ export function AchievementsSection({ onOpenPage }: AchievementsSectionProps) {
       id="achievements"
       className="relative py-20 sm:py-28 bg-[#0B0B0E] text-white border-t border-white/8"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal className="max-w-2xl mb-12 sm:mb-14">
           <div className="flex items-center gap-4">
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E] font-semibold">

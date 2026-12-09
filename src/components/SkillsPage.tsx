@@ -365,7 +365,7 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
       }}
     >
       {/* Top Editorial Masthead */}
-      <section className="relative pt-10 sm:pt-14 pb-8 max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="relative pt-10 sm:pt-14 pb-8 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
@@ -592,7 +592,7 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
         </svg>
 
         <div className="relative bg-[#101013] text-white py-12 sm:py-16">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E]">

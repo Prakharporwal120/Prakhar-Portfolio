@@ -43,7 +43,7 @@ export function AboutSection({ onOpenPage }: AboutSectionProps) {
         className="pointer-events-none absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[#E51924]/10 blur-[130px]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Editorial Narrative Column */}
           <div className="lg:col-span-6 space-y-6">

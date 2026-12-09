@@ -75,7 +75,7 @@ export function AboutPage() {
       </svg>
 
       {/* Editorial Top Poster Masthead (inspired by Pinterest reference) */}
-      <section className="relative pt-10 sm:pt-14 pb-10 sm:pb-14 max-w-6xl mx-auto px-5 sm:px-8">
+      <section className="relative pt-10 sm:pt-14 pb-10 sm:pb-14 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionReveal>
           <div className="flex flex-col items-center text-center">
             <div className="w-full max-w-3xl flex items-center justify-between text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#111318]/75 mb-1">
@@ -346,7 +346,7 @@ export function AboutPage() {
       <AIShowcaseSection theme="paper" />
 
       {/* Engineering Pillars & Academic Snapshot in Paper-Grid Theme */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="py-12 sm:py-16 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;

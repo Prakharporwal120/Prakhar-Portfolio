@@ -68,7 +68,7 @@ export function App() {
           : 'bg-[#08080A] border-white/8 text-white'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4 pb-5">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-4 pb-5">
         <button
           type="button"
           onClick={() => navigateTo('home')}
@@ -107,7 +107,7 @@ export function App() {
           : 'bg-[#08080A] border-white/10 text-white'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => navigateTo('home')}

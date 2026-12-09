@@ -54,14 +54,15 @@ export function App() {
 
   const currentIdx = NAV_ITEMS.findIndex((item) => item.id === activePage);
   const nextItem = currentIdx >= 0 ? NAV_ITEMS[(currentIdx + 1) % NAV_ITEMS.length] : NAV_ITEMS[0];
-  const isLightPage = activePage === 'about' || activePage === 'skills';
-  const isMidnightTheme = activePage === 'experience';
+  const isLightPage =
+    activePage === 'about' || activePage === 'skills' || activePage === 'experience';
+  const isExperienceLight = activePage === 'experience';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
       className={`pt-24 sm:pt-28 pb-2 border-b ${
-        isMidnightTheme
-          ? 'bg-[#070B18] border-white/10 text-white'
+        isExperienceLight
+          ? 'bg-[#F8F9FC] border-slate-900/10 text-[#0F172A]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : 'bg-[#08080A] border-white/8 text-white'
@@ -72,8 +73,8 @@ export function App() {
           type="button"
           onClick={() => navigateTo('home')}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
-            isMidnightTheme
-              ? 'bg-white/[0.06] hover:bg-[#38BDF8] hover:text-[#070B18] border-white/12 text-white'
+            isExperienceLight
+              ? 'bg-white hover:bg-[#4F46E5] hover:text-white border-slate-200 text-[#0F172A]'
               : isLightPage
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
@@ -89,7 +90,7 @@ export function App() {
           }`}
         >
           <span>Dedicated Page</span>
-          <span className={isMidnightTheme ? 'text-[#38BDF8]' : 'text-[#E51924]'}>/</span>
+          <span className={isExperienceLight ? 'text-[#4F46E5]' : 'text-[#E51924]'}>/</span>
           <span className={isLightPage ? 'text-[#111318] font-semibold' : 'text-white'}>{label}</span>
         </div>
       </div>
@@ -99,8 +100,8 @@ export function App() {
   const renderStandaloneBottomNav = () => (
     <div
       className={`border-t py-10 ${
-        isMidnightTheme
-          ? 'bg-[#070B18] border-white/10 text-white'
+        isExperienceLight
+          ? 'bg-[#F8F9FC] border-slate-900/10 text-[#0F172A]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : 'bg-[#08080A] border-white/10 text-white'
@@ -122,8 +123,8 @@ export function App() {
           type="button"
           onClick={() => navigateTo(nextItem.id)}
           className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-            isMidnightTheme
-              ? 'bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#070B18]'
+            isExperienceLight
+              ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white'
               : 'bg-[#E51924] hover:bg-[#ff2632] text-white'
           }`}
         >
@@ -138,8 +139,8 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div
         className={`min-h-screen flex flex-col ${
-          isMidnightTheme
-            ? 'bg-[#070B18] text-white'
+          isExperienceLight
+            ? 'bg-[#F8F9FC] text-[#0F172A]'
             : isLightPage
             ? 'bg-[#F3F3EF] text-[#111318]'
             : 'bg-[#08080A] text-white'

@@ -36,7 +36,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isLightPage = activePage === 'about' || activePage === 'skills';
+  const isLightPage =
+    activePage === 'about' || activePage === 'skills' || activePage === 'experience';
+  const isBlueprintTheme = activePage === 'experience';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -53,7 +55,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isLightPage
+        isBlueprintTheme
+          ? 'bg-[#FAF8F3]/88 border-b border-[#0B1224]/10 backdrop-blur-xl shadow-sm'
+          : isLightPage
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
           : scrolled || activePage !== 'home'
           ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
@@ -74,7 +78,13 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             isLightPage ? 'text-[#111318]' : 'text-white'
           }`}
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#E51924] to-[#991018] text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <span
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
+              isBlueprintTheme
+                ? 'bg-gradient-to-br from-[#2563EB] to-[#7C3AED]'
+                : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
+            }`}
+          >
             P
           </span>
           <span>Prakhar Porwal</span>
@@ -124,7 +134,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full bg-[#E51924]"
+                    className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
+                      isBlueprintTheme ? 'bg-[#2563EB]' : 'bg-[#E51924]'
+                    }`}
                   />
                 )}
               </a>

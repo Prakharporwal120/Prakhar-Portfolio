@@ -9,6 +9,7 @@ import { AIShowcaseSection } from './components/AIShowcaseSection';
 import { SkillsSection } from './components/SkillsSection';
 import { SkillsPage } from './components/SkillsPage';
 import { ExperienceSection } from './components/ExperienceSection';
+import { ExperiencePage } from './components/ExperiencePage';
 import { ProjectsSection } from './components/ProjectsSection';
 import { EducationSection } from './components/EducationSection';
 import { AchievementsSection } from './components/AchievementsSection';
@@ -53,12 +54,18 @@ export function App() {
 
   const currentIdx = NAV_ITEMS.findIndex((item) => item.id === activePage);
   const nextItem = currentIdx >= 0 ? NAV_ITEMS[(currentIdx + 1) % NAV_ITEMS.length] : NAV_ITEMS[0];
-  const isLightPage = activePage === 'about' || activePage === 'skills';
+  const isLightPage =
+    activePage === 'about' || activePage === 'skills' || activePage === 'experience';
+  const isBlueprintTheme = activePage === 'experience';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
       className={`pt-24 sm:pt-28 pb-2 border-b ${
-        isLightPage ? 'bg-[#F3F3EF] border-black/10 text-[#111318]' : 'bg-[#08080A] border-white/8 text-white'
+        isBlueprintTheme
+          ? 'bg-[#FAF8F3] border-[#0B1224]/10 text-[#0B1224]'
+          : isLightPage
+          ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
+          : 'bg-[#08080A] border-white/8 text-white'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4 pb-5">
@@ -66,7 +73,9 @@ export function App() {
           type="button"
           onClick={() => navigateTo('home')}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
-            isLightPage
+            isBlueprintTheme
+              ? 'bg-white hover:bg-[#2563EB] hover:text-white border-[#0B1224]/12 text-[#0B1224]'
+              : isLightPage
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
           }`}
@@ -81,7 +90,7 @@ export function App() {
           }`}
         >
           <span>Dedicated Page</span>
-          <span className="text-[#E51924]">/</span>
+          <span className={isBlueprintTheme ? 'text-[#2563EB]' : 'text-[#E51924]'}>/</span>
           <span className={isLightPage ? 'text-[#111318] font-semibold' : 'text-white'}>{label}</span>
         </div>
       </div>
@@ -91,7 +100,11 @@ export function App() {
   const renderStandaloneBottomNav = () => (
     <div
       className={`border-t py-10 ${
-        isLightPage ? 'bg-[#F3F3EF] border-black/10 text-[#111318]' : 'bg-[#08080A] border-white/10 text-white'
+        isBlueprintTheme
+          ? 'bg-[#FAF8F3] border-[#0B1224]/10 text-[#0B1224]'
+          : isLightPage
+          ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
+          : 'bg-[#08080A] border-white/10 text-white'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
@@ -109,7 +122,11 @@ export function App() {
         <button
           type="button"
           onClick={() => navigateTo(nextItem.id)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#E51924] hover:bg-[#ff2632] text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+          className={`inline-flex items-center gap-2 rounded-full text-white px-5 py-2.5 text-sm font-semibold transition-colors ${
+            isBlueprintTheme
+              ? 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+              : 'bg-[#E51924] hover:bg-[#ff2632]'
+          }`}
         >
           <span>Next: {nextItem.label}</span>
           <ArrowRight className="w-4 h-4" />
@@ -122,7 +139,11 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div
         className={`min-h-screen flex flex-col ${
-          isLightPage ? 'bg-[#F3F3EF] text-[#111318]' : 'bg-[#08080A] text-white'
+          isBlueprintTheme
+            ? 'bg-[#FAF8F3] text-[#0B1224]'
+            : isLightPage
+            ? 'bg-[#F3F3EF] text-[#111318]'
+            : 'bg-[#08080A] text-white'
         }`}
       >
         <a
@@ -193,7 +214,7 @@ export function App() {
                 transition={{ duration: 0.25 }}
               >
                 {renderStandaloneTopBar('Experience')}
-                <ExperienceSection />
+                <ExperiencePage onNavigate={navigateTo} />
                 {renderStandaloneBottomNav()}
               </motion.div>
             )}

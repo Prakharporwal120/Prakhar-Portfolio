@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -87,7 +88,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
 
   const deepInfo = project ? PROJECT_DEEP_INFO[project.id] : null;
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {project && (
         <motion.div
@@ -98,7 +99,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/82 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 backdrop-blur-md p-4 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 18 }}
@@ -114,29 +115,34 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
               className="pointer-events-none absolute -top-20 left-1/3 w-72 h-40 rounded-full bg-[#F97316]/20 blur-[80px]"
             />
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close project details"
-              className="relative z-10 float-right h-10 w-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#F97316] transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="relative z-20 flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#FB923C] font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {project.category}
+                </span>
+                <h3
+                  id="project-modal-title"
+                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white"
+                >
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm sm:text-base text-white/75 leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
 
-            <div className="relative z-10 pr-12">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#FB923C] font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                {project.category}
-              </span>
-              <h3
-                id="project-modal-title"
-                className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white"
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClose();
+                }}
+                aria-label="Close project details"
+                className="relative z-30 h-10 w-10 shrink-0 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-[#F97316] hover:border-[#F97316] transition-colors cursor-pointer"
               >
-                {project.title}
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-white/75 leading-relaxed">
-                {project.description}
-              </p>
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <div className="relative z-10 mt-6">
@@ -269,7 +275,10 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
 
               <button
                 type="button"
-                onClick={onClose}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClose();
+                }}
                 className="text-sm font-medium text-white/65 hover:text-white"
               >
                 Close Preview
@@ -280,4 +289,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') return modalContent;
+  return createPortal(modalContent, document.body);
 }

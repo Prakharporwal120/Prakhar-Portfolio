@@ -16,6 +16,10 @@ const TYPE_META: Record<AchievementItem['type'], { icon: typeof Award; badgeBg: 
     icon: Users,
     badgeBg: 'bg-white/[0.06] border border-white/12 text-white/85',
   },
+  'Extra-Curricular': {
+    icon: Trophy,
+    badgeBg: 'bg-[#E51924]/15 border border-[#E51924]/30 text-[#FF858B]',
+  },
 };
 
 interface AchievementsSectionProps {

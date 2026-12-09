@@ -40,11 +40,12 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
     activePage === 'about' ||
     activePage === 'skills' ||
     activePage === 'experience' ||
-    activePage === 'achievements';
+    activePage === 'achievements' ||
+    activePage === 'contact';
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
   const isProjectsWarm = activePage === 'projects';
-  const isContactAurora = activePage === 'contact';
+  const isContactSeafoam = activePage === 'contact';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -61,7 +62,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isAchievementsFolio
+        isContactSeafoam
+          ? 'bg-[#EEF6F4]/90 border-b border-[#132A26]/10 backdrop-blur-xl shadow-sm'
+          : isAchievementsFolio
           ? 'bg-[#F8F1E5]/90 border-b border-[#231F1D]/10 backdrop-blur-xl shadow-sm'
           : isExperienceLight
           ? 'bg-[#FAF6EE]/90 border-b border-stone-900/8 backdrop-blur-xl shadow-sm'
@@ -69,8 +72,6 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
           : isProjectsWarm
           ? 'bg-[#0B0705]/85 border-b border-orange-500/15 backdrop-blur-xl shadow-lg shadow-black/40'
-          : isContactAurora
-          ? 'bg-[#07080E]/85 border-b border-violet-500/20 backdrop-blur-xl shadow-lg shadow-black/40'
           : scrolled || activePage !== 'home'
           ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
           : 'bg-transparent'
@@ -92,14 +93,14 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         >
           <span
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-              isAchievementsFolio
+              isContactSeafoam
+                ? 'bg-gradient-to-br from-[#81C4B5] to-[#276B5E]'
+                : isAchievementsFolio
                 ? 'bg-gradient-to-br from-[#B56D52] to-[#7C412B]'
                 : isExperienceLight
                 ? 'bg-gradient-to-br from-[#D97706] to-[#B45309]'
                 : isProjectsWarm
                 ? 'bg-gradient-to-br from-[#F97316] to-[#C2410C]'
-                : isContactAurora
-                ? 'bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6]'
                 : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
             }`}
           >
@@ -153,14 +154,14 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
-                      isAchievementsFolio
+                      isContactSeafoam
+                        ? 'bg-[#81C4B5]'
+                        : isAchievementsFolio
                         ? 'bg-[#B56D52]'
                         : isExperienceLight
                         ? 'bg-[#B45309]'
                         : isProjectsWarm
                         ? 'bg-[#F97316]'
-                        : isContactAurora
-                        ? 'bg-[#67E8F9]'
                         : 'bg-[#E51924]'
                     }`}
                   />

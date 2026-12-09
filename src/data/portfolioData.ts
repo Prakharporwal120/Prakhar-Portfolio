@@ -48,7 +48,7 @@ export interface AchievementItem {
   title: string;
   issuer: string;
   date?: string;
-  type: 'Certification' | 'Hackathon' | 'Leadership';
+  type: 'Certification' | 'Hackathon' | 'Leadership' | 'Extra-Curricular';
   detail: string;
   certificateImage?: string;
   credentialMeta?: string;
@@ -522,5 +522,49 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       'Active participation in HackShift Hackathon organized by E-Cell, Indraprastha Institute of Information Technology Delhi (18 Oct 2026).',
     certificateImage: '/certs/hackshift-iiitd.jpg',
     credentialMeta: 'E-Cell IIIT Delhi · 18 Oct 2026',
+  },
+  {
+    id: 'idst-sports',
+    title: 'IDST-2025 Inter-Departmental Sports Tournament — Volunteer',
+    issuer: 'Sports Club, CCSIT · Teerthanker Mahaveer University',
+    date: 'October 2025',
+    type: 'Extra-Curricular',
+    detail:
+      'Volunteered in the Inter-Departmental Sports Tournament (IDST-2025) held 13th–15th October 2025 at CCSIT, TMU Moradabad.',
+    certificateImage: '/certs/idst-sports-2025.jpg',
+    credentialMeta: 'Sports Club CCSIT · 13–15 Oct 2025',
+  },
+  {
+    id: 'sdg-cip',
+    title: 'Research Paper Presenter — International Conference (SDG-CIP 2025)',
+    issuer: 'TMIMT - College of Management, TMU',
+    date: 'April 2025',
+    type: 'Extra-Curricular',
+    detail:
+      'Presented research paper "Microfinance in India: A Transformative Force for Financial Inclusion" at SDG-CIP 2025 (25th–26th April 2025).',
+    certificateImage: '/certs/sdg-cip-2025.jpg',
+    credentialMeta: 'Research Paper Presenter · Apr 2025',
+  },
+  {
+    id: 'ieee-day',
+    title: 'IEEE Day 2025 – TechNoFest Volunteer',
+    issuer: 'IEEE Student Branch CCSIT & IEEE WIE Affinity Group (TMU)',
+    date: 'October 2025',
+    type: 'Leadership',
+    detail:
+      'Volunteered in IEEE Day 2025 – TechNoFest (28th–30th October 2025) organized by IEEE Student Branch CCSIT (STB-15123) at TMU Moradabad.',
+    certificateImage: '/certs/ieee-day-2025.jpg',
+    credentialMeta: 'IEEE STB-15123 · 28–30 Oct 2025',
+  },
+  {
+    id: 'ieee-smart',
+    title: '14th International Conference on SMART-2025 (IEEE UP Section)',
+    issuer: 'CCSIT, TMU · IEEE UP Section',
+    date: 'November 2025',
+    type: 'Extra-Curricular',
+    detail:
+      'Attended the 14th International Conference on System Modeling & Advancement in Research Trends (SMART-2025), IEEE Conference Record No. #66937.',
+    certificateImage: '/certs/ieee-smart-2025.jpg',
+    credentialMeta: 'IEEE #66937 · S.No. SMART025/PE/76',
   },
 ];

@@ -32,6 +32,10 @@ const TYPE_META: Record<
     icon: Users,
     badgeClass: 'bg-white text-[#231F1D] border-[#231F1D]/20',
   },
+  'Extra-Curricular': {
+    icon: Award,
+    badgeClass: 'bg-[#EDE3D5] text-[#7C412B] border-[#B56D52]/30',
+  },
 };
 
 function ParchmentParticles() {
@@ -295,7 +299,9 @@ export function AchievementsPage() {
         {/* Filter Strip */}
         <SectionReveal delay={0.05} className="mt-7 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            {(['All', 'Certification', 'Hackathon', 'Leadership'] as const).map((tab) => {
+            {(
+              ['All', 'Certification', 'Hackathon', 'Leadership', 'Extra-Curricular'] as const
+            ).map((tab) => {
               const active = filterType === tab;
               return (
                 <button
@@ -315,7 +321,7 @@ export function AchievementsPage() {
           </div>
 
           <span className="text-xs font-mono text-[#B56D52] font-medium">
-            6 Verified Certificates Attached · Click any card to view full-size
+            {ACHIEVEMENTS.length} Verified Certificates Attached · Click any card to view full-size
           </span>
         </SectionReveal>
 

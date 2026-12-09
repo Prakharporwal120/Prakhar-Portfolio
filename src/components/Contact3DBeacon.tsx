@@ -31,22 +31,22 @@ function BeaconCore({
         <mesh>
           <torusKnotGeometry args={[0.85, 0.24, 128, 24]} />
           <meshStandardMaterial
-            color="#8B5CF6"
-            emissive="#3B82F6"
-            emissiveIntensity={0.28}
-            roughness={0.2}
-            metalness={0.75}
+            color="#81C4B5"
+            emissive="#4F9A8A"
+            emissiveIntensity={0.18}
+            roughness={0.22}
+            metalness={0.55}
           />
         </mesh>
 
         <mesh ref={ringRef} rotation={[Math.PI / 2.4, 0.2, 0]}>
-          <torusGeometry args={[1.65, 0.014, 16, 90]} />
-          <meshBasicMaterial color="#67E8F9" transparent opacity={0.65} />
+          <torusGeometry args={[1.65, 0.018, 16, 90]} />
+          <meshStandardMaterial color="#132A26" roughness={0.25} metalness={0.5} />
         </mesh>
 
         <mesh rotation={[-Math.PI / 3.2, -0.35, 0]}>
           <icosahedronGeometry args={[1.55, 1]} />
-          <meshBasicMaterial color="#8B5CF6" wireframe transparent opacity={0.2} />
+          <meshBasicMaterial color="#589D8E" wireframe transparent opacity={0.26} />
         </mesh>
       </group>
     </Float>
@@ -73,14 +73,14 @@ export default function Contact3DBeacon() {
         camera={{ position: [0, 0, 4.8], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[4, 5, 4]} intensity={1.4} color="#FFFFFF" />
-        <pointLight position={[-4, -2, 3]} intensity={1.5} color="#8B5CF6" />
-        <pointLight position={[3, 2, -2]} intensity={1.3} color="#67E8F9" />
+        <ambientLight intensity={1.2} />
+        <directionalLight position={[4, 5, 4]} intensity={1.6} color="#FFFFFF" />
+        <pointLight position={[-4, -2, 3]} intensity={1.1} color="#81C4B5" />
+        <pointLight position={[3, 2, -2]} intensity={0.95} color="#B6DBD2" />
 
         <BeaconCore pointerRef={pointerRef} />
 
-        <Sparkles count={26} scale={4.6} size={2} speed={0.32} opacity={0.55} color="#67E8F9" />
+        <Sparkles count={24} scale={4.6} size={2} speed={0.32} opacity={0.5} color="#4F9A8A" />
       </Canvas>
     </div>
   );

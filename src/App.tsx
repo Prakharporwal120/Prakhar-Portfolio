@@ -61,16 +61,19 @@ export function App() {
     activePage === 'about' ||
     activePage === 'skills' ||
     activePage === 'experience' ||
-    activePage === 'achievements';
+    activePage === 'achievements' ||
+    activePage === 'contact';
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
   const isProjectsWarm = activePage === 'projects';
-  const isContactAurora = activePage === 'contact';
+  const isContactSeafoam = activePage === 'contact';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
       className={`pt-24 sm:pt-28 pb-2 border-b ${
-        isAchievementsFolio
+        isContactSeafoam
+          ? 'bg-[#EEF6F4] border-[#132A26]/10 text-[#132A26]'
+          : isAchievementsFolio
           ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
           : isExperienceLight
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
@@ -78,8 +81,6 @@ export function App() {
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : isProjectsWarm
           ? 'bg-[#0B0705] border-orange-500/15 text-white'
-          : isContactAurora
-          ? 'bg-[#07080E] border-violet-500/20 text-white'
           : 'bg-[#08080A] border-white/8 text-white'
       }`}
     >
@@ -88,7 +89,9 @@ export function App() {
           type="button"
           onClick={() => navigateTo('home')}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
-            isAchievementsFolio
+            isContactSeafoam
+              ? 'bg-white hover:bg-[#132A26] hover:text-white border-[#81C4B5]/60 text-[#132A26]'
+              : isAchievementsFolio
               ? 'bg-white hover:bg-[#B56D52] hover:text-white border-[#231F1D]/15 text-[#231F1D]'
               : isExperienceLight
               ? 'bg-white hover:bg-[#B45309] hover:text-white border-stone-200 text-[#1C1917]'
@@ -96,8 +99,6 @@ export function App() {
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
               : isProjectsWarm
               ? 'bg-white/[0.06] hover:bg-[#F97316] border-orange-500/25 text-white'
-              : isContactAurora
-              ? 'bg-white/[0.06] hover:bg-[#8B5CF6] border-violet-500/25 text-white'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
           }`}
         >
@@ -113,14 +114,14 @@ export function App() {
           <span>Dedicated Page</span>
           <span
             className={
-              isAchievementsFolio
+              isContactSeafoam
+                ? 'text-[#276B5E]'
+                : isAchievementsFolio
                 ? 'text-[#B56D52]'
                 : isExperienceLight
                 ? 'text-[#B45309]'
                 : isProjectsWarm
                 ? 'text-[#F97316]'
-                : isContactAurora
-                ? 'text-[#67E8F9]'
                 : 'text-[#E51924]'
             }
           >
@@ -135,7 +136,9 @@ export function App() {
   const renderStandaloneBottomNav = () => (
     <div
       className={`border-t py-10 ${
-        isAchievementsFolio
+        isContactSeafoam
+          ? 'bg-[#81C4B5] border-[#132A26]/15 text-[#132A26]'
+          : isAchievementsFolio
           ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
           : isExperienceLight
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
@@ -143,8 +146,6 @@ export function App() {
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : isProjectsWarm
           ? 'bg-[#0B0705] border-orange-500/15 text-white'
-          : isContactAurora
-          ? 'bg-[#07080E] border-violet-500/20 text-white'
           : 'bg-[#08080A] border-white/10 text-white'
       }`}
     >
@@ -164,7 +165,9 @@ export function App() {
           type="button"
           onClick={() => navigateTo(nextItem.id)}
           className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-            isAchievementsFolio
+            isContactSeafoam
+              ? 'bg-[#132A26] hover:bg-[#276B5E] text-[#EEF6F4]'
+              : isAchievementsFolio
               ? 'bg-[#B56D52] hover:bg-[#9A523B] text-white'
               : isExperienceLight
               ? 'bg-[#B45309] hover:bg-[#92400E] text-white'
@@ -184,7 +187,9 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div
         className={`min-h-screen flex flex-col ${
-          isAchievementsFolio
+          isContactSeafoam
+            ? 'bg-[#EEF6F4] text-[#132A26]'
+            : isAchievementsFolio
             ? 'bg-[#F8F1E5] text-[#231F1D]'
             : isExperienceLight
             ? 'bg-[#FAF6EE] text-[#1C1917]'
@@ -192,8 +197,6 @@ export function App() {
             ? 'bg-[#F3F3EF] text-[#111318]'
             : isProjectsWarm
             ? 'bg-[#0B0705] text-white'
-            : isContactAurora
-            ? 'bg-[#07080E] text-white'
             : 'bg-[#08080A] text-white'
         }`}
       >

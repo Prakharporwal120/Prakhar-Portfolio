@@ -36,6 +36,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const isLightPage = activePage === 'about';
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
@@ -51,7 +53,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || activePage !== 'home'
+        isLightPage
+          ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
+          : scrolled || activePage !== 'home'
           ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
           : 'bg-transparent'
       }`}
@@ -66,7 +70,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-2.5 font-display font-semibold text-base sm:text-lg tracking-tight text-white"
+          className={`group flex items-center gap-2.5 font-display font-semibold text-base sm:text-lg tracking-tight transition-colors ${
+            isLightPage ? 'text-[#111318]' : 'text-white'
+          }`}
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#E51924] to-[#991018] text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105">
             P
@@ -74,7 +80,13 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <span>Prakhar Porwal</span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border border-white/10 bg-white/[0.05] backdrop-blur-md shadow-sm">
+        <div
+          className={`hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border backdrop-blur-md shadow-sm transition-colors ${
+            isLightPage
+              ? 'border-black/10 bg-white/75'
+              : 'border-white/10 bg-white/[0.05]'
+          }`}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activePage === item.id;
             return (
@@ -87,14 +99,24 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
-                  isActive ? 'text-white' : 'text-white/65 hover:text-white'
+                  isLightPage
+                    ? isActive
+                      ? 'text-white'
+                      : 'text-[#111318]/70 hover:text-[#111318]'
+                    : isActive
+                    ? 'text-white'
+                    : 'text-white/65 hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-white/12 border border-[#E51924]/45 shadow-sm"
+                    className={`absolute inset-0 rounded-full shadow-sm ${
+                      isLightPage
+                        ? 'bg-[#111318]'
+                        : 'bg-white/12 border border-[#E51924]/45'
+                    }`}
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -114,7 +136,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFileName}
-            className="inline-flex items-center gap-2 rounded-full bg-white text-[#08080A] px-4 py-2 text-sm font-semibold hover:bg-[#E51924] hover:text-white transition-colors shadow-sm"
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors shadow-sm ${
+              isLightPage
+                ? 'bg-[#111318] text-white hover:bg-[#E51924]'
+                : 'bg-white text-[#08080A] hover:bg-[#E51924] hover:text-white'
+            }`}
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
@@ -126,7 +152,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="lg:hidden p-2 rounded-xl border border-white/15 text-white bg-white/10"
+          className={`lg:hidden p-2 rounded-xl border transition-colors ${
+            isLightPage
+              ? 'border-black/15 text-[#111318] bg-white/85'
+              : 'border-white/15 text-white bg-white/10'
+          }`}
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -139,7 +169,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden mx-4 mb-4 rounded-2xl bg-[#101014]/95 backdrop-blur-xl border border-white/12 shadow-2xl p-4"
+            className={`lg:hidden mx-4 mb-4 rounded-2xl backdrop-blur-xl border shadow-2xl p-4 ${
+              isLightPage
+                ? 'bg-white/95 border-black/10'
+                : 'bg-[#101014]/95 border-white/12'
+            }`}
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -153,7 +187,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                       handleNavClick(item.id);
                     }}
                     className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                      isActive
+                      isLightPage
+                        ? isActive
+                          ? 'bg-[#111318] text-white'
+                          : 'text-[#111318]/75 hover:bg-black/5'
+                        : isActive
                         ? 'bg-[#E51924]/15 text-white border border-[#E51924]/30'
                         : 'text-white/75 hover:bg-white/5 hover:text-white'
                     }`}

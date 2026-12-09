@@ -17,6 +17,7 @@ import {
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { PageId } from './Navbar';
 import { SectionReveal } from './SectionReveal';
+import { StageDrawer, WorkflowStageDetail } from './StageDrawer';
 
 interface SkillProof {
   summary: string;
@@ -196,30 +197,122 @@ const SKILL_PROOFS: Record<string, SkillProof> = {
   },
 };
 
-const WORKFLOW_STAGES = [
+const WORKFLOW_STAGES: WorkflowStageDetail[] = [
   {
     step: '01',
     title: 'Data & Vision',
+    subtitle: 'Ingestion, cleaning, feature engineering & visual perception',
     stack: ['Python', 'pandas', 'NumPy', 'OpenCV', 'YOLOv8'],
-    desc: 'Cleaning raw inputs, engineering discriminative features, and running real-world visual detection.',
+    desc: 'Cleaning raw inputs, engineering discriminative features, and running real-world visual detection and sensor telemetry preprocessing before modeling.',
+    flow: {
+      input: 'Raw CSVs, camera frames & tri-axial IMU telemetry',
+      process: 'Preprocessing, normalization, OpenCV/YOLOv8 & sliding windows',
+      output: 'Clean feature vectors & structured detection signals',
+    },
+    highlights: [
+      'Performed data preprocessing, cleaning, and feature engineering for real-world computer vision eyewear applications at Linexvision AI-Eyewear.',
+      'Built structured tabular preprocessing and feature engineering pipelines with pandas and NumPy for e-waste classification.',
+      'Processed tri-axial accelerometer & gyroscope streams in LifeLink AI (ResQPulse) using sliding-window fall-detection thresholds (<0.55g freefall, >2.8g impact peak).',
+    ],
+    realExamples: [
+      {
+        title: 'Linexvision AI-Eyewear Pvt. Ltd. (Govt. Funded Startup)',
+        detail: 'Computer vision model optimization, data preprocessing, and production eyewear AI integration.',
+        target: 'experience',
+      },
+      {
+        title: 'E-Waste Classification — ML Sustainability Model',
+        detail: 'Feature engineering and supervised data pipeline adopted under AICTE sustainability guidelines.',
+        target: 'projects',
+      },
+    ],
   },
   {
     step: '02',
     title: 'ML & Agentic AI',
-    stack: ['Gemini API', 'scikit-learn', 'NLP', 'SQLite FTS5', 'RAG'],
-    desc: 'Training supervised classifiers and orchestrating classify → retrieve → human-approve LLM flows.',
+    subtitle: 'Supervised models, RAG grounding & multi-step LLM orchestration',
+    stack: ['Gemini API', 'scikit-learn', 'NLP', 'SQLite', 'Supervised Learning'],
+    desc: 'Training accurate supervised classifiers and orchestrating multi-step agentic LLM workflows (classify → RAG retrieve → human approve) with deterministic fallbacks.',
+    flow: {
+      input: 'Structured features, support tickets & KB documents',
+      process: 'Classification Agent, FTS5 / TF-IDF retrieval & Gemini synthesis',
+      output: 'Grounded responses, category predictions & confidence reasoning',
+    },
+    highlights: [
+      'Built ResolveAI end-to-end agentic LLM pipeline using Gemini API, achieving ~97% ticket classification accuracy across 8+ tested support categories.',
+      'Implemented SQLite FTS5 knowledge-base retrieval (top-3 articles per ticket) reducing drafting latency by ~35% while grounding responses.',
+      'Achieved 89%+ accuracy on supervised e-waste classification using scikit-learn, and added transparent TF-IDF/cosine RAG retrieval in MentorMesh AI.',
+    ],
+    realExamples: [
+      {
+        title: 'ResolveAI — Agentic LLM Customer Support System',
+        detail: 'Classify → RAG draft → human approve pipeline with ~97% accuracy and 5-state lifecycle.',
+        target: 'projects',
+      },
+      {
+        title: 'SupportTicketEnv — OpenEnv Evaluation Testbed',
+        detail: 'Deterministic 0.0–1.0 reward grading across 25 edge-case customer support episodes.',
+        target: 'projects',
+      },
+    ],
   },
   {
     step: '03',
     title: 'APIs & Persistence',
+    subtitle: 'Role-guarded FastAPI / Node backends, auth & real-time state',
     stack: ['FastAPI', 'Node.js', 'Express.js', 'SQLite', 'MongoDB'],
-    desc: 'Exposing role-guarded REST/WebSocket endpoints with JWT, Google OAuth, and background tasks.',
+    desc: 'Exposing asynchronous REST and WebSocket endpoints secured with JWT & Google OAuth, paired with state machines and durable database persistence.',
+    flow: {
+      input: 'Authenticated client requests & background agent triggers',
+      process: 'FastAPI routers, JWT/OAuth guards & SQLAlchemy / FTS5 queries',
+      output: 'Consistent 5-state persistence, audit logs & real-time alerts',
+    },
+    highlights: [
+      'Engineered dual role-guarded portals (Customer & Agent) in ResolveAI using FastAPI, Bearer JWT, Google OAuth, and background task orchestration.',
+      'Built connectivity-aware alert routing & multi-tier escalation timers in LifeLink AI (WebSocket push, SIM800L SMS fallback, offline buffer flush).',
+      'Designed clean OpenEnv REST endpoints (/reset, /step, /state) with Pydantic validation in SupportTicketEnv.',
+    ],
+    realExamples: [
+      {
+        title: 'LifeLink AI (ResQPulse) Backend',
+        detail: 'FastAPI + SQLAlchemy + WebSockets + RBAC verified by 16 automated pytest scenarios.',
+        target: 'projects',
+      },
+      {
+        title: 'MentorMesh AI Backend',
+        detail: 'FastAPI service layer with deterministic LLM fallback adapters and 50 passing pytest tests.',
+        target: 'projects',
+      },
+    ],
   },
   {
     step: '04',
     title: 'UI & Deployment',
+    subtitle: 'Responsive React interfaces, Streamlit portals & Docker ops',
     stack: ['React.js', 'Tailwind CSS', 'Streamlit', 'Docker', 'Git'],
-    desc: 'Shipping responsive, interactive frontends and containerized services ready for production.',
+    desc: 'Translating system outputs into fast, accessible, component-based user interfaces and packaging services with Docker for reproducible deployment.',
+    flow: {
+      input: 'API telemetry, agent drafts & design specifications',
+      process: 'React + Tailwind UI components, Streamlit polling & Docker builds',
+      output: 'Production web apps & containerized full-stack services',
+    },
+    highlights: [
+      'Developed responsive, component-based UI features using React.js, Tailwind CSS, HTML5, and CSS3 during the Ready Wealth Pvt. Ltd. internship.',
+      'Built multi-page Customer Portal and Agent Command Center in Streamlit with 4-second live auto-polling for ResolveAI.',
+      'Containerized backend/frontend services with Docker and Docker Compose in MentorMesh AI and SupportTicketEnv.',
+    ],
+    realExamples: [
+      {
+        title: 'Ready Wealth Pvt. Ltd. — Frontend Developer Intern',
+        detail: 'Translating product designs into responsive, user-friendly React & Tailwind interfaces.',
+        target: 'experience',
+      },
+      {
+        title: 'MentorMesh AI & SupportTicketEnv Containers',
+        detail: 'Dockerfiles, Nginx SPA/API proxy setup, and reproducible Compose workflows.',
+        target: 'projects',
+      },
+    ],
   },
 ];
 
@@ -240,7 +333,8 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [selectedSkill, setSelectedSkill] = useState<string>('Gemini API');
-  const [activeStage, setActiveStage] = useState<number>(1);
+  const [highlightedStage, setHighlightedStage] = useState<number>(0);
+  const [drawerStageIdx, setDrawerStageIdx] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   const filteredCategories = useMemo(() => {
@@ -278,7 +372,9 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
               <div className="flex items-center gap-3 text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#111318]/70 mb-2">
                 <span className="text-[#E51924] font-semibold">03 · TECHNICAL ARSENAL</span>
                 <span>/</span>
-                <span>{SKILL_CATEGORIES.length} DOMAINS · {totalSkillsCount} TOOLS</span>
+                <span>
+                  {SKILL_CATEGORIES.length} DOMAINS · {totalSkillsCount} TOOLS
+                </span>
               </div>
 
               <h1
@@ -297,7 +393,6 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
               </p>
             </div>
 
-            {/* Search Input in Paper-Ink Style */}
             <div className="w-full lg:w-[330px]">
               <label htmlFor="skill-search" className="sr-only">
                 Filter technical skills
@@ -327,10 +422,9 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
           </div>
         </SectionReveal>
 
-        {/* Interactive "Skill → Real Proof" Inspector Banner (Figma Selection Box aesthetic!) */}
+        {/* Interactive "Skill → Real Proof" Inspector Banner */}
         <SectionReveal delay={0.06} className="mt-8">
           <div className="relative border-[1.5px] border-[#E51924] bg-white/92 backdrop-blur-md p-5 sm:p-6 shadow-[0_18px_40px_-20px_rgba(17,19,24,0.2)]">
-            {/* 4 Corner White Handles */}
             <span className="absolute -top-1.5 -left-1.5 h-3 w-3 bg-white border-[1.5px] border-[#E51924]" />
             <span className="absolute -top-1.5 -right-1.5 h-3 w-3 bg-white border-[1.5px] border-[#E51924]" />
             <span className="absolute -bottom-1.5 -left-1.5 h-3 w-3 bg-white border-[1.5px] border-[#E51924]" />
@@ -483,7 +577,7 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
         </div>
       </section>
 
-      {/* TORN-PAPER DARK STRIP: Interactive "How My Stack Connects in Production" */}
+      {/* TORN-PAPER DARK STRIP: Click any Stage to open Side Pop-Up Drawer */}
       <section className="relative my-8 overflow-hidden">
         <svg
           viewBox="0 0 1440 56"
@@ -516,47 +610,54 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-white/65 max-w-md">
-                Click any stage to trace how raw inputs flow through ML models, APIs, and production
-                interfaces.
+                Click any stage card to open a detailed side pop-up with architecture flow,
+                practices, and verified implementations.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WORKFLOW_STAGES.map((stage, idx) => {
-                const isActive = activeStage === idx;
+                const isActive = highlightedStage === idx;
                 return (
                   <button
                     key={stage.step}
                     type="button"
-                    onClick={() => setActiveStage(idx)}
-                    className={`text-left rounded-2xl border p-5 transition-all ${
+                    onClick={() => {
+                      setHighlightedStage(idx);
+                      setDrawerStageIdx(idx);
+                    }}
+                    className={`group text-left rounded-2xl border p-5 transition-all flex flex-col justify-between ${
                       isActive
                         ? 'bg-[#E51924] border-[#E51924] text-white shadow-[0_18px_40px_-15px_rgba(229,25,36,0.65)]'
-                        : 'bg-white/[0.04] border-white/12 text-white hover:border-white/35'
+                        : 'bg-white/[0.04] border-white/12 text-white hover:border-[#EF232E]/65 hover:bg-white/[0.07]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs font-mono mb-3">
-                      <span className={isActive ? 'text-white/90' : 'text-[#EF232E]'}>
-                        STAGE {stage.step}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5 opacity-75" />
+                    <div>
+                      <div className="flex items-center justify-between text-xs font-mono mb-3">
+                        <span className={isActive ? 'text-white/90' : 'text-[#EF232E]'}>
+                          STAGE {stage.step}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] opacity-80 group-hover:translate-x-0.5 transition-transform">
+                          <span>Inspect</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg font-bold">{stage.title}</h3>
+                      <p
+                        className={`mt-2 text-xs leading-relaxed ${
+                          isActive ? 'text-white/90' : 'text-white/65'
+                        }`}
+                      >
+                        {stage.desc}
+                      </p>
                     </div>
-                    <h3 className="font-display text-lg font-bold">{stage.title}</h3>
-                    <p
-                      className={`mt-2 text-xs leading-relaxed ${
-                        isActive ? 'text-white/90' : 'text-white/65'
-                      }`}
-                    >
-                      {stage.desc}
-                    </p>
+
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {stage.stack.map((item) => (
                         <span
                           key={item}
                           className={`rounded-lg px-2 py-0.5 text-[11px] font-mono ${
-                            isActive
-                              ? 'bg-black/25 text-white'
-                              : 'bg-white/8 text-white/80'
+                            isActive ? 'bg-black/25 text-white' : 'bg-white/8 text-white/80'
                           }`}
                         >
                           {item}
@@ -582,6 +683,18 @@ export function SkillsPage({ onNavigate }: SkillsPageProps) {
           />
         </svg>
       </section>
+
+      <StageDrawer
+        stages={WORKFLOW_STAGES}
+        activeIndex={drawerStageIdx}
+        onClose={() => setDrawerStageIdx(null)}
+        onChangeIndex={(idx) => {
+          setHighlightedStage(idx);
+          setDrawerStageIdx(idx);
+        }}
+        onSelectSkill={(skill) => setSelectedSkill(skill)}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }

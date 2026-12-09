@@ -11,6 +11,7 @@ import { SkillsPage } from './components/SkillsPage';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ExperiencePage } from './components/ExperiencePage';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ProjectsPage } from './components/ProjectsPage';
 import { EducationSection } from './components/EducationSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
@@ -227,8 +228,8 @@ export function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                {renderStandaloneTopBar('Projects')}
-                <ProjectsSection />
+                {renderStandaloneTopBar('Projects Showcase')}
+                <ProjectsPage />
                 {renderStandaloneBottomNav()}
               </motion.div>
             )}

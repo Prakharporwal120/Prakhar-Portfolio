@@ -56,7 +56,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isExperienceLight
-          ? 'bg-[#F8F9FC]/88 border-b border-slate-900/8 backdrop-blur-xl shadow-sm'
+          ? 'bg-[#FAF6EE]/90 border-b border-stone-900/8 backdrop-blur-xl shadow-sm'
           : isLightPage
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
           : scrolled || activePage !== 'home'
@@ -81,7 +81,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <span
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
               isExperienceLight
-                ? 'bg-gradient-to-br from-[#4F46E5] to-[#0284C7]'
+                ? 'bg-gradient-to-br from-[#D97706] to-[#B45309]'
                 : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
             }`}
           >
@@ -135,7 +135,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
-                      isExperienceLight ? 'bg-[#4F46E5]' : 'bg-[#E51924]'
+                      isExperienceLight ? 'bg-[#B45309]' : 'bg-[#E51924]'
                     }`}
                   />
                 )}

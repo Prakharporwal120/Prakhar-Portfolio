@@ -688,15 +688,35 @@ export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
                     <GraduationCap className="w-4 h-4" />
                     <span>Education</span>
                   </div>
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-[#B45309]"
-                  >
-                    <span>GitHub</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={PROFILE.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-[#B45309]"
+                    >
+                      <span>GitHub</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-[#B45309]"
+                    >
+                      <span>LinkedIn</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={PROFILE.leetcode}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-[#B45309]"
+                    >
+                      <span>LeetCode</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
 
                 <div className="space-y-3">

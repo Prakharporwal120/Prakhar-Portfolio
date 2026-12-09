@@ -80,6 +80,7 @@ export const PROFILE = {
   phone: '+91 7820098039',
   github: 'https://github.com/Prakharporwal120',
   linkedin: 'https://www.linkedin.com/in/prakhar-porwal-12a1b334b',
+  leetcode: 'https://leetcode.com/u/_prakhar_porwal_/',
   resumePath: '/Prakhar_Porwal_Resume.pdf',
   resumeFileName: 'Prakhar_Porwal_Resume.pdf',
 };

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, Download, Github, Linkedin, Plus } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { LeetCodeIcon } from './LeetCodeIcon';
 import { MagneticButton } from './MagneticButton';
 
 const HERO_STATS = [
@@ -225,6 +226,15 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
+              <a
+                href={PROFILE.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Prakhar Porwal on LeetCode"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white hover:text-[#08080A] border border-white/15 text-white transition-colors"
+              >
+                <LeetCodeIcon className="w-4 h-4" />
+              </a>
             </div>
           </motion.div>
 
@@ -351,6 +361,15 @@ export function HeroSection({ onExploreProjects }: HeroSectionProps) {
             className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 border border-white/15 text-white"
           >
             <Linkedin className="w-4 h-4" />
+          </a>
+          <a
+            href={PROFILE.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Prakhar Porwal on LeetCode"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 border border-white/15 text-white"
+          >
+            <LeetCodeIcon className="w-4 h-4" />
           </a>
         </div>
       </div>

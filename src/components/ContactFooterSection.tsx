@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUp, Check, Copy, Download, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { LeetCodeIcon } from './LeetCodeIcon';
 import { MagneticButton } from './MagneticButton';
 import { SectionReveal } from './SectionReveal';
 
@@ -147,6 +148,15 @@ export function ContactFooterSection() {
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
                 </a>
+                <a
+                  href={PROFILE.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/8 hover:bg-[#E51924] border border-white/12 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+                >
+                  <LeetCodeIcon className="w-4 h-4" />
+                  <span>LeetCode</span>
+                </a>
               </div>
             </div>
           </SectionReveal>
@@ -178,6 +188,16 @@ export function ContactFooterSection() {
             >
               <Linkedin className="w-4 h-4" />
               <span>LinkedIn</span>
+            </a>
+            <a
+              href={PROFILE.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
+              className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <LeetCodeIcon className="w-4 h-4" />
+              <span>LeetCode</span>
             </a>
             <button
               type="button"

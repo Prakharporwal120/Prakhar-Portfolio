@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { Depth3DCard } from './Depth3DCard';
+import { LeetCodeIcon } from './LeetCodeIcon';
 import { MagneticButton } from './MagneticButton';
 import { SectionReveal } from './SectionReveal';
 
@@ -368,37 +369,57 @@ export function ContactPage() {
                 </div>
 
                 {/* Social & Profile Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   <a
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/12 p-3.5 transition-colors group"
+                    className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/12 p-3 transition-colors group"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <Github className="w-4 h-4 text-white" />
-                      <div>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Github className="w-4 h-4 text-white shrink-0" />
+                      <div className="min-w-0">
                         <p className="text-xs font-semibold text-white">GitHub</p>
-                        <p className="text-[10px] font-mono text-white/55">Prakharporwal120</p>
+                        <p className="text-[10px] font-mono text-white/55 truncate">
+                          Prakharporwal120
+                        </p>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-[#67E8F9]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white/50 group-hover:text-[#67E8F9] shrink-0" />
                   </a>
 
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/12 p-3.5 transition-colors group"
+                    className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/12 p-3 transition-colors group"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <Linkedin className="w-4 h-4 text-[#67E8F9]" />
-                      <div>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Linkedin className="w-4 h-4 text-[#67E8F9] shrink-0" />
+                      <div className="min-w-0">
                         <p className="text-xs font-semibold text-white">LinkedIn</p>
-                        <p className="text-[10px] font-mono text-white/55">Connect</p>
+                        <p className="text-[10px] font-mono text-white/55 truncate">Connect</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-[#67E8F9]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white/50 group-hover:text-[#67E8F9] shrink-0" />
+                  </a>
+
+                  <a
+                    href={PROFILE.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/12 p-3 transition-colors group"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <LeetCodeIcon className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-white">LeetCode</p>
+                        <p className="text-[10px] font-mono text-white/55 truncate">
+                          _prakhar_porwal_
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white/50 group-hover:text-[#FBBF24] shrink-0" />
                   </a>
                 </div>
               </div>

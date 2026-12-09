@@ -38,7 +38,7 @@ export function Navbar() {
       }
       setActiveId(current);
 
-      const darkSections = ['ai-showcase', 'contact'];
+      const darkSections = ['home', 'ai-showcase', 'contact'];
       const probeY = 42;
       let overDark = false;
       for (const id of darkSections) {
@@ -97,7 +97,13 @@ export function Navbar() {
           <span>Prakhar Porwal</span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border border-black/5 bg-white/50 backdrop-blur-md shadow-sm">
+        <div
+          className={`hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border backdrop-blur-md shadow-sm transition-colors ${
+            isDarkSection
+              ? 'border-white/10 bg-white/[0.06]'
+              : 'border-black/5 bg-white/50'
+          }`}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -111,6 +117,8 @@ export function Navbar() {
                 className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
                   isActive
                     ? 'text-[#0B1020]'
+                    : isDarkSection
+                    ? 'text-white/75 hover:text-white'
                     : 'text-[#111318]/65 hover:text-[#0B1020]'
                 }`}
               >
@@ -126,7 +134,11 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]"
+                    className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
+                      activeId === 'home'
+                        ? 'bg-[#E11D2E]'
+                        : 'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]'
+                    }`}
                   />
                 )}
               </a>
@@ -138,7 +150,11 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFileName}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0B1020] text-[#FAF9F6] px-4 py-2 text-sm font-medium hover:bg-[#8B5CF6] transition-colors shadow-sm"
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors shadow-sm ${
+              isDarkSection
+                ? 'bg-white text-[#0B1020] hover:bg-[#E11D2E] hover:text-white'
+                : 'bg-[#0B1020] text-[#FAF9F6] hover:bg-[#8B5CF6]'
+            }`}
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>

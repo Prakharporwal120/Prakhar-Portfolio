@@ -5,6 +5,8 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        poster: ['"Bebas Neue"', '"Space Grotesk"', 'sans-serif'],
+        script: ['"Caveat"', 'cursive'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

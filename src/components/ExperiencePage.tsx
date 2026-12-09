@@ -2,69 +2,45 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpDown,
-  Briefcase,
-  Calendar,
   CheckCircle2,
-  Cpu,
-  Layers,
-  MapPin,
-  Sparkles,
+  ExternalLink,
+  Mail,
+  Phone,
 } from 'lucide-react';
-import { EXPERIENCES, PROFILE } from '../data/portfolioData';
+import { EDUCATION, EXPERIENCES, PROFILE } from '../data/portfolioData';
 import { PageId } from './Navbar';
 import { SectionReveal } from './SectionReveal';
 
-interface ExperienceEnrichment {
-  track: 'AI / ML' | 'Frontend';
-  headlineMetric: string;
-  headlineLabel: string;
-  workflowSteps: string[];
-  environmentNote: string;
-  relatedProjectLabel?: string;
-}
-
-const EXPERIENCE_DETAILS: Record<string, ExperienceEnrichment> = {
+const EXPERIENCE_META: Record<
+  string,
+  { track: 'AI / ML' | 'Frontend'; highlight: string; workflow: string[] }
+> = {
   'ready-wealth': {
     track: 'Frontend',
-    headlineMetric: 'React + Tailwind',
-    headlineLabel: 'Component Architecture',
-    workflowSteps: [
-      'Design Requirements',
-      'Modular React Components',
-      'Tailwind CSS Styling',
-      'Responsive UI Delivery',
-    ],
-    environmentNote: 'Collaborated in a hybrid engineering workflow turning design specs into clean interfaces.',
+    highlight: 'React.js · Tailwind CSS · Component UI Architecture',
+    workflow: ['Design Specs', 'Modular React', 'Tailwind UI', 'Responsive Build'],
   },
   linexvision: {
     track: 'AI / ML',
-    headlineMetric: 'Computer Vision',
-    headlineLabel: 'Production Eyewear AI',
-    workflowSteps: [
-      'Data Cleaning & Prep',
-      'Feature Engineering',
-      'CV Model Optimization',
-      'Eyewear Product Integration',
-    ],
-    environmentNote: 'Govt. funded startup environment shipping real-world ML features into smart eyewear.',
+    highlight: 'Govt. Funded Startup · Computer Vision Eyewear AI',
+    workflow: ['Data Cleaning', 'Feature Eng.', 'CV Optimization', 'Eyewear Integration'],
   },
   edunet: {
     track: 'AI / ML',
-    headlineMetric: '89%+ Accuracy',
-    headlineLabel: 'AICTE Sustainability Model',
-    workflowSteps: [
-      'Dataset Ingestion',
-      'Feature Engineering',
-      'scikit-learn Classification',
-      'AICTE Guideline Adoption',
-    ],
-    environmentNote: 'Remote AICTE-collaborative program focused on applied ML and environmental sustainability.',
-    relatedProjectLabel: 'Inspect E-Waste Classification Project',
+    highlight: '89%+ Accuracy · Adopted Under AICTE Guidelines',
+    workflow: ['E-Waste Data', 'Preprocessing', 'scikit-learn Fit', 'AICTE Adoption'],
   },
 };
 
-function SubtleConstellationBg() {
+const TOOL_BADGES = [
+  { code: 'Py', label: 'Python' },
+  { code: 'AI', label: 'Gemini' },
+  { code: 'CV', label: 'OpenCV' },
+  { code: 'FA', label: 'FastAPI' },
+  { code: 'Re', label: 'React' },
+];
+
+function SilverBokehCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -76,95 +52,56 @@ function SubtleConstellationBg() {
     if (!ctx) return;
 
     let animId = 0;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-    const pointer = { x: -9999, y: -9999 };
+    let w = (canvas.width = canvas.offsetWidth);
+    let h = (canvas.height = canvas.offsetHeight);
 
-    const count = width < 768 ? 22 : 42;
-    const nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1.4 + Math.random() * 1.4,
+    const orbs = Array.from({ length: w < 768 ? 14 : 26 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 18 + Math.random() * 68,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      alpha: 0.03 + Math.random() * 0.06,
+      blue: Math.random() > 0.72,
     }));
 
     const onResize = () => {
       if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
     };
-
-    const onPointerMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    };
-
-    const onPointerLeave = () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
-    };
-
     window.addEventListener('resize', onResize);
-    window.addEventListener('mousemove', onPointerMove, { passive: true });
-    window.addEventListener('mouseleave', onPointerLeave);
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+    const render = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const orb of orbs) {
+        orb.x += orb.vx;
+        orb.y += orb.vy;
+        if (orb.x < -orb.r) orb.x = w + orb.r;
+        if (orb.x > w + orb.r) orb.x = -orb.r;
+        if (orb.y < -orb.r) orb.y = h + orb.r;
+        if (orb.y > h + orb.r) orb.y = -orb.r;
 
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        // Node dot
+        const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
+        if (orb.blue) {
+          grad.addColorStop(0, `rgba(56, 189, 248, ${orb.alpha * 1.3})`);
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${orb.alpha})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.24)';
+        ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
         ctx.fill();
-
-        // Connect nearby nodes
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 135) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.12 * (1 - dist / 135)})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-
-        // Subtle cursor link
-        const pdx = a.x - pointer.x;
-        const pdy = a.y - pointer.y;
-        const pdist = Math.hypot(pdx, pdy);
-        if (pdist < 160) {
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(124, 58, 237, ${0.22 * (1 - pdist / 160)})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
       }
-
-      animId = requestAnimationFrame(draw);
+      animId = requestAnimationFrame(render);
     };
 
-    draw();
+    render();
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('mouseleave', onPointerLeave);
     };
   }, [shouldReduceMotion]);
 
@@ -172,7 +109,7 @@ function SubtleConstellationBg() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-85"
+      className="pointer-events-none fixed inset-0 w-full h-full z-0"
     />
   );
 }
@@ -182,322 +119,370 @@ interface ExperiencePageProps {
 }
 
 export function ExperiencePage({ onNavigate }: ExperiencePageProps) {
+  const [selectedExpId, setSelectedExpId] = useState<string>('linexvision');
   const [filterTrack, setFilterTrack] = useState<'All' | 'AI / ML' | 'Frontend'>('All');
-  const [chronological, setChronological] = useState(false);
-  const [selectedId, setSelectedId] = useState<string>('linexvision');
   const shouldReduceMotion = useReducedMotion();
 
-  const orderedExperiences = chronological ? [...EXPERIENCES].reverse() : EXPERIENCES;
-  const visibleExperiences = orderedExperiences.filter((exp) => {
+  const visibleExperiences = EXPERIENCES.filter((exp) => {
     if (filterTrack === 'All') return true;
-    return EXPERIENCE_DETAILS[exp.id]?.track === filterTrack;
+    return EXPERIENCE_META[exp.id]?.track === filterTrack;
   });
 
+  const liquidGlassCard =
+    'bg-white/[0.14] backdrop-blur-2xl border border-white/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_24px_48px_-16px_rgba(0,0,0,0.35)]';
+  const liquidGlassPill =
+    'bg-white/[0.22] backdrop-blur-2xl border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.75),0_12px_28px_-8px_rgba(0,0,0,0.28)]';
+
   return (
-    <div className="relative min-h-screen bg-[#FAF8F3] text-[#0B1224] overflow-hidden">
-      {/* Subtle Ambient Kinetic Constellation Canvas */}
-      <SubtleConstellationBg />
+    <div
+      className="relative min-h-screen text-white overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse at 50% 24%, #B5B8BE 0%, #868990 36%, #5B5E64 72%, #3E4147 100%)',
+      }}
+    >
+      {/* Subtle Ambient Silver/Blue Bokeh Canvas */}
+      <SilverBokehCanvas />
 
-      {/* Soft Indigo & Cobalt Atmospheric Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-1/4 w-[540px] h-[540px] rounded-full bg-[#DBEAFE]/70 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1/4 -left-24 w-[480px] h-[480px] rounded-full bg-[#EDE9FE]/70 blur-[120px]"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-20">
-        {/* Editorial Header */}
-        <SectionReveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#0B1224]/10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#2563EB]/20 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.16em] text-[#2563EB] font-semibold shadow-sm">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>04 · Experience Dossier</span>
-              </div>
-
-              <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1224] leading-[1.06]">
-                Engineering Impact Across{' '}
-                <span className="bg-gradient-to-r from-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
-                  AI, Vision &amp; UI.
-                </span>
-              </h1>
-
-              <p className="mt-4 text-base sm:text-lg text-[#0B1224]/72 leading-relaxed">
-                From computer vision optimization in a government-funded eyewear startup to
-                AICTE-adopted sustainability modeling and component-driven React interfaces.
-              </p>
-            </div>
-
-            {/* Verified Career Snapshot Box */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-              <div className="rounded-2xl bg-white/90 border border-[#0B1224]/10 px-4 py-3.5 shadow-sm">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-[#2563EB]">03</p>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#0B1224]/60 mt-0.5">
-                  Internships
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/90 border border-[#0B1224]/10 px-4 py-3.5 shadow-sm">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-[#7C3AED]">89%+</p>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#0B1224]/60 mt-0.5">
-                  ML Accuracy
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#0B1224] text-white px-4 py-3.5 shadow-sm">
-                <p className="font-display text-2xl sm:text-3xl font-bold text-[#93C5FD]">2025–26</p>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-white/65 mt-0.5">
-                  Timeline
-                </p>
-              </div>
-            </div>
-          </div>
-        </SectionReveal>
-
-        {/* Controls Bar: Track Filter + Order Toggle */}
-        <SectionReveal delay={0.06} className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {(['All', 'AI / ML', 'Frontend'] as const).map((track) => (
-              <button
-                key={track}
-                type="button"
-                onClick={() => setFilterTrack(track)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${
-                  filterTrack === track
-                    ? 'bg-[#0B1224] text-white border-[#0B1224] shadow-sm'
-                    : 'bg-white/90 text-[#0B1224]/75 border-[#0B1224]/12 hover:border-[#2563EB]/45'
-                }`}
-              >
-                {track === 'All' ? 'All Roles (3)' : `${track} Track`}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setChronological((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#0B1224]/12 hover:border-[#2563EB]/45 px-4 py-2 text-xs sm:text-sm font-medium text-[#0B1224] shadow-sm transition-colors"
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-20">
+        {/* TOP LIQUID GLASS CAPSULE HEADER (like reference "FELIPE SERNA") */}
+        <SectionReveal className="flex justify-center">
+          <div
+            className={`w-full max-w-3xl rounded-full px-8 sm:px-14 py-5 sm:py-7 text-center ${liquidGlassCard}`}
           >
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>{chronological ? 'Order: Earliest → Latest' : 'Order: Latest → Earliest'}</span>
-          </button>
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight text-white drop-shadow-sm leading-none">
+              PRAKHAR PORWAL
+            </h1>
+            <p className="mt-1.5 text-xs sm:text-sm font-mono uppercase tracking-[0.26em] text-white/90">
+              AI/ML ENGINEER · FULL STACK DEVELOPER
+            </p>
+          </div>
         </SectionReveal>
 
-        {/* Interactive Career Rail + Detailed Experience Cards */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Sticky Left Career Rail (Desktop) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-            <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-[#0B1224]/10 p-5 sm:p-6 shadow-editorial">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-semibold mb-4">
-                Career Milestone Rail
-              </p>
+        {/* MAIN LIQUID GLASS POSTER STAGE */}
+        <div className="relative mt-6 lg:mt-4">
+          {/* Desktop Centerpiece Full-Body Cutout Standing Behind Glass Overlap */}
+          <div className="hidden lg:flex justify-center pointer-events-none absolute inset-x-0 -top-6 z-10">
+            <div className="relative flex flex-col items-center">
+              <motion.img
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                src="/prakhar-experience.png"
+                alt="Prakhar Porwal full-body portrait"
+                className="h-[640px] w-auto object-contain select-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.45)] translate-x-6"
+              />
+              {/* Soft studio floor shadow */}
+              <div
+                aria-hidden="true"
+                className="-mt-4 translate-x-6 w-52 h-6 rounded-full bg-black/45 blur-md"
+              />
+            </div>
+          </div>
 
-              <div className="space-y-3">
-                {visibleExperiences.map((exp) => {
-                  const detail = EXPERIENCE_DETAILS[exp.id];
-                  const isSelected = selectedId === exp.id;
-                  return (
-                    <button
-                      key={exp.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(exp.id);
-                        const el = document.getElementById(`exp-card-${exp.id}`);
-                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      }}
-                      className={`w-full text-left rounded-2xl border p-4 transition-all ${
-                        isSelected
-                          ? 'bg-[#0B1224] text-white border-[#0B1224] shadow-lg'
-                          : 'bg-[#FAF8F3]/80 text-[#0B1224] border-[#0B1224]/10 hover:border-[#2563EB]/45'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                        <span className={isSelected ? 'text-[#93C5FD]' : 'text-[#2563EB]'}>
-                          {exp.period}
-                        </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] ${
-                            isSelected ? 'bg-white/15 text-white' : 'bg-white text-[#0B1224]/70'
+          {/* Mobile/Tablet Portrait Preview */}
+          <div className="lg:hidden flex flex-col items-center my-4">
+            <img
+              src="/prakhar-experience.png"
+              alt="Prakhar Porwal full-body portrait"
+              className="h-[390px] sm:h-[460px] w-auto object-contain select-none drop-shadow-[0_20px_32px_rgba(0,0,0,0.45)]"
+            />
+            <div
+              aria-hidden="true"
+              className="-mt-3 w-40 h-5 rounded-full bg-black/45 blur-md"
+            />
+          </div>
+
+          {/* 2-COLUMN OVERLAPPING GLASS PANELS */}
+          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start lg:pt-10">
+            {/* LEFT COLUMN: "My Experience" Frosted Glass Panel */}
+            <SectionReveal className="lg:col-span-5 lg:mt-20">
+              <div className="relative pt-5">
+                {/* Overlapping Liquid Glass Pill Header */}
+                <div className="absolute top-0 left-8 z-30">
+                  <span
+                    className={`inline-flex items-center rounded-full px-6 py-2 font-display text-base sm:text-lg font-semibold text-white ${liquidGlassPill}`}
+                  >
+                    My Experience
+                  </span>
+                </div>
+
+                <div className={`rounded-[2.2rem] p-6 sm:p-7 pt-9 ${liquidGlassCard}`}>
+                  {/* Track Filter */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/90">
+                      INTERNSHIPS
+                    </span>
+                    <div className="flex gap-1.5">
+                      {(['All', 'AI / ML', 'Frontend'] as const).map((track) => (
+                        <button
+                          key={track}
+                          type="button"
+                          onClick={() => setFilterTrack(track)}
+                          className={`rounded-full px-2.5 py-1 text-[10px] font-mono transition-colors ${
+                            filterTrack === track
+                              ? 'bg-[#0A84FF] text-white font-semibold shadow-sm'
+                              : 'bg-white/15 text-white/80 hover:bg-white/25'
                           }`}
                         >
-                          {detail?.track}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 font-display text-sm sm:text-base font-bold">
-                        {exp.role}
-                      </p>
-                      <p
-                        className={`text-xs mt-0.5 ${
-                          isSelected ? 'text-white/70' : 'text-[#0B1224]/65'
-                        }`}
-                      >
-                        {exp.company}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
+                          {track}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-              <div className="mt-5 pt-4 border-t border-[#0B1224]/10 flex items-center justify-between gap-3">
-                <a
-                  href={PROFILE.resumePath}
-                  download={PROFILE.resumeFileName}
-                  className="text-xs font-semibold text-[#2563EB] hover:underline"
-                >
-                  Download Full Resume PDF →
-                </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('projects')}
-                  className="text-xs font-semibold text-[#7C3AED] hover:underline"
-                >
-                  See Projects →
-                </button>
-              </div>
-            </div>
-          </aside>
+                  {/* Experience Items */}
+                  <div className="space-y-5">
+                    {visibleExperiences.map((exp) => {
+                      const meta = EXPERIENCE_META[exp.id];
+                      const isSelected = selectedExpId === exp.id;
+                      return (
+                        <div
+                          key={exp.id}
+                          onClick={() => setSelectedExpId(exp.id)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedExpId(exp.id);
+                            }
+                          }}
+                          className={`cursor-pointer rounded-2xl p-3.5 transition-all border ${
+                            isSelected
+                              ? 'bg-black/20 border-[#38BDF8]/65 shadow-lg'
+                              : 'bg-transparent border-transparent hover:bg-white/8 hover:border-white/20'
+                          }`}
+                        >
+                          <p className="font-display text-sm sm:text-base font-bold text-[#38BDF8]">
+                            {exp.role}
+                          </p>
+                          <p className="text-xs sm:text-sm font-semibold text-white mt-0.5">
+                            {exp.company}{' '}
+                            <span className="font-normal text-white/75">({exp.period})</span>
+                          </p>
 
-          {/* Right Detailed Experience Dossier Cards */}
-          <div className="lg:col-span-8 space-y-6">
-            {visibleExperiences.map((exp, idx) => {
-              const detail = EXPERIENCE_DETAILS[exp.id];
-              const isSelected = selectedId === exp.id;
-              return (
-                <SectionReveal key={exp.id} delay={idx * 0.06}>
-                  <motion.article
-                    id={`exp-card-${exp.id}`}
-                    onMouseEnter={() => setSelectedId(exp.id)}
-                    whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                    transition={{ duration: 0.25 }}
-                    className={`rounded-[2rem] border bg-white/95 backdrop-blur-md p-6 sm:p-8 shadow-editorial transition-all duration-300 ${
-                      isSelected
-                        ? 'border-[#2563EB]/45 ring-1 ring-[#2563EB]/20'
-                        : 'border-[#0B1224]/10 hover:border-[#2563EB]/35'
-                    }`}
-                  >
-                    {/* Top Row */}
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#0B1224]/8">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-3 py-0.5 text-[11px] font-mono font-semibold">
-                            <Cpu className="w-3 h-3" />
-                            {detail?.track}
-                          </span>
-                          {exp.badge && (
-                            <span className="inline-flex items-center rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#DDD6FE] px-3 py-0.5 text-[11px] font-medium">
-                              {exp.badge}
-                            </span>
+                          <ul className="mt-2 space-y-1.5 text-xs text-white/85 leading-relaxed">
+                            {exp.responsibilities.map((r) => (
+                              <li key={r} className="flex items-start gap-2">
+                                <span className="mt-1.5 h-1 w-1 rounded-full bg-[#38BDF8] shrink-0" />
+                                <span>{r}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {isSelected && meta && (
+                            <motion.div
+                              initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              className="mt-3 pt-2.5 border-t border-white/15 space-y-2"
+                            >
+                              <p className="text-[11px] font-mono text-[#7DD3FC]">
+                                {meta.highlight}
+                              </p>
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                {meta.workflow.map((step, idx) => (
+                                  <span
+                                    key={step}
+                                    className="rounded-lg bg-white/12 px-2 py-1 text-[10px] font-mono text-white/90 text-center"
+                                  >
+                                    0{idx + 1}. {step}
+                                  </span>
+                                ))}
+                              </div>
+                            </motion.div>
                           )}
                         </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </SectionReveal>
 
-                        <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#0B1224]">
-                          {exp.role}
-                        </h2>
+            {/* CENTER SPACER FOR STANDING PORTRAIT ON DESKTOP */}
+            <div className="hidden lg:block lg:col-span-3" aria-hidden="true" />
 
-                        <div className="mt-1.5 flex items-center gap-2 text-sm sm:text-base font-semibold text-[#2563EB]">
-                          <Briefcase className="w-4 h-4 shrink-0" />
-                          <span>{exp.company}</span>
-                        </div>
-                      </div>
+            {/* RIGHT COLUMN: Speech Bubble, iOS Contact Pills, Competencies */}
+            <div className="lg:col-span-4 space-y-6 lg:mt-4">
+              {/* "Who am I?" Blue Pill Callout */}
+              <SectionReveal delay={0.08}>
+                <div className="space-y-3">
+                  <div className="inline-flex items-center rounded-full bg-[#1D8FE1] text-white px-5 py-1.5 font-display text-base font-bold shadow-[0_10px_25px_-6px_rgba(29,143,225,0.65)]">
+                    Who am I?
+                  </div>
+                  <p className="text-xs sm:text-sm text-white/92 leading-relaxed drop-shadow-sm">
+                    I&apos;m <strong className="text-white">Prakhar Porwal</strong>, an AI/ML
+                    Engineer &amp; Full Stack Developer building intelligent systems with LLMs, RAG,
+                    Computer Vision, and production React &amp; FastAPI architectures.
+                  </p>
+                </div>
+              </SectionReveal>
 
-                      <div className="flex flex-col sm:items-end gap-2 shrink-0">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F3] border border-[#0B1224]/10 px-3.5 py-1.5 text-xs font-mono text-[#0B1224]">
-                          <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
-                          {exp.period}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1224] text-white px-3.5 py-1 text-[11px] font-mono">
-                          <MapPin className="w-3 h-3 text-[#93C5FD]" />
-                          {exp.mode}
-                        </span>
+              {/* Focus Domains */}
+              <SectionReveal delay={0.12}>
+                <div className="text-right">
+                  <p className="font-display text-sm font-bold text-[#38BDF8]">Core Focus</p>
+                  <p className="text-xs font-semibold text-white mt-0.5">
+                    Agentic AI · RAG · Computer Vision
+                  </p>
+                  <p className="text-xs text-white/80">FastAPI · React.js · Python</p>
+                </div>
+              </SectionReveal>
+
+              {/* CONTACT: iOS Notification-Style White Frosted Cards */}
+              <SectionReveal delay={0.16}>
+                <div className="space-y-2.5">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#22252A] drop-shadow-[0_1px_1px_rgba(255,255,255,0.45)]">
+                    CONTACT
+                  </p>
+
+                  <a
+                    href="tel:+917820098039"
+                    className="flex items-center justify-between gap-3 rounded-2xl bg-white/80 hover:bg-white/95 backdrop-blur-xl border border-white px-3.5 py-2.5 text-[#111318] shadow-lg transition-all"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="h-8 w-8 rounded-lg bg-[#22C55E] text-white flex items-center justify-center shrink-0">
+                        <Phone className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <p className="text-[10px] font-mono uppercase text-[#111318]/55 leading-none">
+                          PHONE
+                        </p>
+                        <p className="text-xs sm:text-sm font-semibold text-[#111318] mt-0.5">
+                          {PROFILE.phone}
+                        </p>
                       </div>
                     </div>
+                    <span className="text-[10px] text-[#111318]/45">now</span>
+                  </a>
 
-                    {/* Key Focus Banner */}
-                    {detail && (
-                      <div className="mt-5 rounded-2xl bg-gradient-to-r from-[#EFF6FF] via-[#F5F3FF] to-[#FAF8F3] border border-[#2563EB]/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
-                            {detail.headlineLabel}
-                          </p>
-                          <p className="text-xs sm:text-sm text-[#0B1224]/80 mt-0.5">
-                            {detail.environmentNote}
-                          </p>
-                        </div>
-                        <span className="font-display text-lg sm:text-xl font-bold text-[#0B1224] shrink-0 bg-white px-3.5 py-1.5 rounded-xl border border-[#0B1224]/8 shadow-sm">
-                          {detail.headlineMetric}
-                        </span>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="flex items-center justify-between gap-3 rounded-2xl bg-white/80 hover:bg-white/95 backdrop-blur-xl border border-white px-3.5 py-2.5 text-[#111318] shadow-lg transition-all"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="h-8 w-8 rounded-lg bg-[#0A84FF] text-white flex items-center justify-center shrink-0">
+                        <Mail className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-mono uppercase text-[#111318]/55 leading-none">
+                          EMAIL
+                        </p>
+                        <p className="text-xs sm:text-sm font-semibold text-[#111318] mt-0.5 truncate">
+                          {PROFILE.email}
+                        </p>
                       </div>
-                    )}
+                    </div>
+                    <span className="text-[10px] text-[#111318]/45 shrink-0">now</span>
+                  </a>
+                </div>
+              </SectionReveal>
 
-                    {/* Responsibilities */}
-                    <div className="mt-5 space-y-2.5">
-                      <p className="text-xs font-mono uppercase tracking-wider text-[#0B1224]/50">
-                        Key Responsibilities &amp; Outcomes
+              {/* Competencies & Toolkit Frosted Card */}
+              <SectionReveal delay={0.2}>
+                <div className="relative pt-6">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
+                    <div
+                      className={`rounded-full px-5 py-1.5 text-center font-display text-xs sm:text-sm font-semibold text-white whitespace-nowrap ${liquidGlassPill}`}
+                    >
+                      Core Competencies
+                    </div>
+                  </div>
+
+                  <div className={`rounded-[2rem] p-6 pt-8 space-y-4 ${liquidGlassCard}`}>
+                    <div>
+                      <p className="text-xs font-semibold text-white/90 mb-2.5">
+                        · Core AI &amp; Full-Stack Stack
                       </p>
-                      <ul className="space-y-2.5 text-sm sm:text-base text-[#0B1224]/82 leading-relaxed">
-                        {exp.responsibilities.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-1" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Execution Pipeline Flow */}
-                    {detail && (
-                      <div className="mt-6 pt-5 border-t border-[#0B1224]/8">
-                        <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-[#0B1224]/55 mb-3">
-                          <Layers className="w-3.5 h-3.5 text-[#7C3AED]" />
-                          <span>Role Engineering Workflow</span>
-                        </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          {detail.workflowSteps.map((step, sIdx) => (
-                            <div
-                              key={step}
-                              className="rounded-xl bg-[#FAF8F3] border border-[#0B1224]/10 px-3 py-2.5"
-                            >
-                              <span className="block text-[10px] font-mono text-[#2563EB] font-semibold">
-                                0{sIdx + 1}
-                              </span>
-                              <span className="block text-xs font-medium text-[#0B1224] mt-0.5 leading-snug">
-                                {step}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Tags & Cross-Navigation */}
-                    <div className="mt-5 pt-4 border-t border-[#0B1224]/8 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-2">
-                        {exp.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-lg bg-[#F1F5F9] border border-[#0B1224]/8 px-2.5 py-1 text-xs font-medium text-[#0B1224]/80"
+                        {TOOL_BADGES.map((tool) => (
+                          <div
+                            key={tool.label}
+                            title={tool.label}
+                            className="h-10 w-10 rounded-xl bg-[#111318]/90 border border-white/25 text-white flex items-center justify-center font-display font-bold text-xs shadow-md"
                           >
-                            {tag}
-                          </span>
+                            {tool.code}
+                          </div>
                         ))}
                       </div>
-
-                      {detail?.relatedProjectLabel && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('projects')}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#7C3AED] transition-colors"
-                        >
-                          <span>{detail.relatedProjectLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      )}
                     </div>
-                  </motion.article>
-                </SectionReveal>
-              );
-            })}
+
+                    <ul className="space-y-2 text-xs text-white/88">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                        <span>Computer vision preprocessing &amp; ML model optimization</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                        <span>Supervised learning &amp; feature engineering (89%+ acc.)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                        <span>Agentic LLM pipelines, RAG &amp; FastAPI backends</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                        <span>Responsive React.js &amp; Tailwind component architecture</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </SectionReveal>
+            </div>
+          </div>
+
+          {/* BOTTOM ROW: Education Card (Left) & My Work Capsule (Right) */}
+          <div className="relative z-20 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <SectionReveal delay={0.12} className="lg:col-span-5">
+              <div className={`rounded-[2rem] p-6 ${liquidGlassCard}`}>
+                <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-white mb-3">
+                  EDUCATION
+                </h2>
+                <div className="space-y-3">
+                  {EDUCATION.map((edu) => (
+                    <div key={edu.id} className="flex flex-col sm:flex-row sm:items-start gap-2.5">
+                      <span
+                        className={`inline-block rounded-full px-3 py-0.5 text-[10px] font-mono text-white shrink-0 w-fit ${liquidGlassPill}`}
+                      >
+                        {edu.period}
+                      </span>
+                      <div>
+                        <p className="text-xs sm:text-sm font-semibold text-white">{edu.degree}</p>
+                        <p className="text-[11px] text-white/75">{edu.institution}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </SectionReveal>
+
+            <div className="hidden lg:block lg:col-span-2" aria-hidden="true" />
+
+            <SectionReveal delay={0.18} className="lg:col-span-5">
+              <div className="flex flex-col items-start lg:items-end gap-3">
+                <p className="font-display text-sm font-bold text-white px-2">My Work</p>
+                <div className="flex flex-wrap items-center gap-3 w-full lg:justify-end">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/30 transition-all ${liquidGlassPill}`}
+                  >
+                    <span>github.com/Prakharporwal120</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('projects')}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1D8FE1] hover:bg-[#0A84FF] text-white px-5 py-3 text-xs sm:text-sm font-semibold shadow-lg transition-colors"
+                  >
+                    <span>Open Projects</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </SectionReveal>
           </div>
         </div>
       </div>

@@ -3,12 +3,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
+export type PageId =
+  | 'home'
+  | 'about'
+  | 'skills'
+  | 'experience'
+  | 'projects'
+  | 'achievements'
+  | 'contact';
+
 export interface NavItem {
-  id: string;
+  id: PageId;
   label: string;
 }
 
-const NAV_ITEMS: NavItem[] = [
+export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
@@ -18,115 +27,74 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar() {
-  const [activeId, setActiveId] = useState<string>('home');
+interface NavbarProps {
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
+}
+
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isDarkSection, setIsDarkSection] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const navOffset = window.scrollY + 140;
-
-      let current = 'home';
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= navOffset) {
-          current = item.id;
-        }
-      }
-      setActiveId(current);
-
-      const darkSections = ['home', 'ai-showcase', 'contact'];
-      const probeY = 42;
-      let overDark = false;
-      for (const id of darkSections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom >= probeY) {
-            overDark = true;
-            break;
-          }
-        }
-      }
-      setIsDarkSection(overDark);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (id: string) => {
+  const handleNavClick = (id: PageId) => {
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigate(id);
   };
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? isDarkSection
-            ? 'bg-[#0B1020]/80 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/20'
-            : 'bg-[#FAF9F6]/85 border-b border-[#111318]/8 backdrop-blur-xl shadow-sm'
+        scrolled || activePage !== 'home'
+          ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
           : 'bg-transparent'
       }`}
     >
       <nav
         aria-label="Primary Navigation"
-        className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between"
+        className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between"
       >
         <a
-          href="#home"
+          href="#/"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className={`group flex items-center gap-2.5 font-display font-semibold text-base sm:text-lg tracking-tight transition-colors ${
-            isDarkSection ? 'text-white' : 'text-[#0B1020]'
-          }`}
+          className="group flex items-center gap-2.5 font-display font-semibold text-base sm:text-lg tracking-tight text-white"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6] text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#E51924] to-[#991018] text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105">
             P
           </span>
           <span>Prakhar Porwal</span>
         </a>
 
-        <div
-          className={`hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border backdrop-blur-md shadow-sm transition-colors ${
-            isDarkSection
-              ? 'border-white/10 bg-white/[0.06]'
-              : 'border-black/5 bg-white/50'
-          }`}
-        >
+        <div className="hidden lg:flex items-center gap-1 rounded-full px-2 py-1.5 border border-white/10 bg-white/[0.05] backdrop-blur-md shadow-sm">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
+            const isActive = activePage === item.id;
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={item.id === 'home' ? '#/' : `#/${item.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
-                  isActive
-                    ? 'text-[#0B1020]'
-                    : isDarkSection
-                    ? 'text-white/75 hover:text-white'
-                    : 'text-[#111318]/65 hover:text-[#0B1020]'
+                  isActive ? 'text-white' : 'text-white/65 hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-white shadow-sm border border-[#8B5CF6]/20"
+                    className="absolute inset-0 rounded-full bg-white/12 border border-[#E51924]/45 shadow-sm"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -134,11 +102,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
-                      activeId === 'home'
-                        ? 'bg-[#E11D2E]'
-                        : 'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]'
-                    }`}
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full bg-[#E51924]"
                   />
                 )}
               </a>
@@ -150,11 +114,7 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFileName}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors shadow-sm ${
-              isDarkSection
-                ? 'bg-white text-[#0B1020] hover:bg-[#E11D2E] hover:text-white'
-                : 'bg-[#0B1020] text-[#FAF9F6] hover:bg-[#8B5CF6]'
-            }`}
+            className="inline-flex items-center gap-2 rounded-full bg-white text-[#08080A] px-4 py-2 text-sm font-semibold hover:bg-[#E51924] hover:text-white transition-colors shadow-sm"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
@@ -166,11 +126,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className={`lg:hidden p-2 rounded-xl border transition-colors ${
-            isDarkSection
-              ? 'border-white/15 text-white bg-white/10'
-              : 'border-black/10 text-[#0B1020] bg-white/80'
-          }`}
+          className="lg:hidden p-2 rounded-xl border border-white/15 text-white bg-white/10"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -183,36 +139,34 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden mx-4 mb-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-black/10 shadow-editorial-lg p-4"
+            className="lg:hidden mx-4 mb-4 rounded-2xl bg-[#101014]/95 backdrop-blur-xl border border-white/12 shadow-2xl p-4"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
+                const isActive = activePage === item.id;
                 return (
                   <a
                     key={item.id}
-                    href={`#${item.id}`}
+                    href={item.id === 'home' ? '#/' : `#/${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavClick(item.id);
                     }}
                     className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#EEEAFE] text-[#0B1020]'
-                        : 'text-[#111318]/75 hover:bg-[#F3F4F6]'
+                        ? 'bg-[#E51924]/15 text-white border border-[#E51924]/30'
+                        : 'text-white/75 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]" />
-                    )}
+                    {isActive && <span className="h-2 w-2 rounded-full bg-[#E51924]" />}
                   </a>
                 );
               })}
               <a
                 href={PROFILE.resumePath}
                 download={PROFILE.resumeFileName}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1020] text-white px-4 py-2.5 text-sm font-medium"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#E51924] text-white px-4 py-2.5 text-sm font-semibold"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Resume</span>

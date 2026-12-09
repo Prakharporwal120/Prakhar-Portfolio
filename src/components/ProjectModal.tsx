@@ -34,7 +34,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1020]/70 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -42,25 +42,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF9F6] text-[#0B1020] border border-black/10 shadow-2xl p-6 sm:p-8"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#111116] text-white border border-white/12 shadow-2xl p-6 sm:p-8"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute top-5 right-5 h-10 w-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-[#111318] hover:bg-[#0B1020] hover:text-white transition-colors"
+              className="absolute top-5 right-5 h-10 w-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#E51924] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="pr-12">
-              <span className="inline-block text-xs font-mono uppercase tracking-wider text-[#8B5CF6] font-semibold">
+              <span className="inline-block text-xs font-mono uppercase tracking-wider text-[#EF232E] font-semibold">
                 {project.category}
               </span>
               <h3 id="project-modal-title" className="mt-2 font-display text-2xl sm:text-3xl font-bold">
                 {project.title}
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-[#111318]/72 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-white/75 leading-relaxed">
                 {project.description}
               </p>
             </div>
@@ -74,23 +74,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-2xl bg-white border border-black/8 p-3.5 shadow-sm"
+                    className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5"
                   >
-                    <p className="font-display text-xl font-bold text-[#0B1020]">{metric.value}</p>
-                    <p className="mt-0.5 text-xs text-[#111318]/60">{metric.label}</p>
+                    <p className="font-display text-xl font-bold text-[#EF232E]">{metric.value}</p>
+                    <p className="mt-0.5 text-xs text-white/60">{metric.label}</p>
                   </div>
                 ))}
               </div>
             )}
 
             <div className="mt-6 space-y-3">
-              <h4 className="font-display text-sm uppercase tracking-wider font-semibold text-[#111318]/75">
+              <h4 className="font-display text-sm uppercase tracking-wider font-semibold text-white/75">
                 Verified Engineering Highlights
               </h4>
               <ul className="space-y-2.5">
                 {project.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#111318]/82 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-white/82 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#EF232E] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -98,15 +98,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {project.architectureSteps && (
-              <div className="mt-6 rounded-2xl bg-[#EEEAFE]/65 border border-[#8B5CF6]/20 p-5">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#6D28D9] font-semibold mb-3">
+              <div className="mt-6 rounded-2xl bg-[#E51924]/10 border border-[#E51924]/25 p-5">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FF858B] font-semibold mb-3">
                   <Layers className="w-3.5 h-3.5" />
                   <span>Execution Flow</span>
                 </div>
                 <ol className="space-y-2">
                   {project.architectureSteps.map((step, i) => (
-                    <li key={step} className="flex items-start gap-3 text-sm text-[#0B1020]">
-                      <span className="h-5 w-5 rounded-full bg-[#0B1020] text-white text-[11px] font-mono flex items-center justify-center shrink-0 mt-0.5">
+                    <li key={step} className="flex items-start gap-3 text-sm text-white/90">
+                      <span className="h-5 w-5 rounded-full bg-[#E51924] text-white text-[11px] font-mono flex items-center justify-center shrink-0 mt-0.5">
                         {i + 1}
                       </span>
                       <span>{step}</span>
@@ -117,14 +117,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             <div className="mt-6">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#111318]/55 mb-2.5">
+              <p className="text-xs font-mono uppercase tracking-wider text-white/50 mb-2.5">
                 Technology Stack
               </p>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-white border border-black/10 px-3 py-1 text-xs font-medium text-[#0B1020]"
+                    className="rounded-full bg-white/[0.06] border border-white/12 px-3 py-1 text-xs font-medium text-white/90"
                   >
                     {t}
                   </span>
@@ -132,12 +132,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B1020] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#8B5CF6] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E51924] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[#ff2632] transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>View GitHub Repository</span>
@@ -147,7 +147,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="text-sm font-medium text-[#111318]/65 hover:text-[#0B1020]"
+                className="text-sm font-medium text-white/65 hover:text-white"
               >
                 Close Preview
               </button>

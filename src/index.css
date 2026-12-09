@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   html {
@@ -13,8 +13,8 @@
   }
 
   body {
-    background-color: #faf9f6;
-    color: #111318;
+    background-color: #08080a;
+    color: #ffffff;
     overflow-x: hidden;
   }
 
@@ -42,32 +42,25 @@
   }
 }
 
-/* Editorial scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf9f6;
+  background: #08080a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(17, 19, 24, 0.18);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.45);
-}
-
-.bg-grid-light {
-  background-image: linear-gradient(to right, rgba(11, 16, 32, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 16, 32, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background: rgba(229, 25, 36, 0.6);
 }
 
 .bg-grid-dark {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }

@@ -58,6 +58,7 @@ export function App() {
   const isLightPage =
     activePage === 'about' || activePage === 'skills' || activePage === 'experience';
   const isExperienceLight = activePage === 'experience';
+  const isProjectsWarm = activePage === 'projects';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
@@ -66,6 +67,8 @@ export function App() {
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
+          : isProjectsWarm
+          ? 'bg-[#0B0705] border-orange-500/15 text-white'
           : 'bg-[#08080A] border-white/8 text-white'
       }`}
     >
@@ -78,6 +81,8 @@ export function App() {
               ? 'bg-white hover:bg-[#B45309] hover:text-white border-stone-200 text-[#1C1917]'
               : isLightPage
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
+              : isProjectsWarm
+              ? 'bg-white/[0.06] hover:bg-[#F97316] border-orange-500/25 text-white'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
           }`}
         >
@@ -91,7 +96,17 @@ export function App() {
           }`}
         >
           <span>Dedicated Page</span>
-          <span className={isExperienceLight ? 'text-[#B45309]' : 'text-[#E51924]'}>/</span>
+          <span
+            className={
+              isExperienceLight
+                ? 'text-[#B45309]'
+                : isProjectsWarm
+                ? 'text-[#F97316]'
+                : 'text-[#E51924]'
+            }
+          >
+            /
+          </span>
           <span className={isLightPage ? 'text-[#111318] font-semibold' : 'text-white'}>{label}</span>
         </div>
       </div>
@@ -105,6 +120,8 @@ export function App() {
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
+          : isProjectsWarm
+          ? 'bg-[#0B0705] border-orange-500/15 text-white'
           : 'bg-[#08080A] border-white/10 text-white'
       }`}
     >
@@ -126,6 +143,8 @@ export function App() {
           className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
             isExperienceLight
               ? 'bg-[#B45309] hover:bg-[#92400E] text-white'
+              : isProjectsWarm
+              ? 'bg-[#F97316] hover:bg-[#EA580C] text-white'
               : 'bg-[#E51924] hover:bg-[#ff2632] text-white'
           }`}
         >
@@ -144,6 +163,8 @@ export function App() {
             ? 'bg-[#FAF6EE] text-[#1C1917]'
             : isLightPage
             ? 'bg-[#F3F3EF] text-[#111318]'
+            : isProjectsWarm
+            ? 'bg-[#0B0705] text-white'
             : 'bg-[#08080A] text-white'
         }`}
       >

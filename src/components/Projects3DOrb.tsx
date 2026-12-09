@@ -38,44 +38,44 @@ function ArchitectureCluster({
   return (
     <Float speed={1.7} rotationIntensity={0.25} floatIntensity={0.4}>
       <group ref={groupRef}>
-        {/* Core dodecahedron */}
+        {/* Core burnt-orange / copper dodecahedron */}
         <mesh>
           <dodecahedronGeometry args={[1.05, 0]} />
           <meshStandardMaterial
-            color="#8B5CF6"
-            emissive="#E51924"
-            emissiveIntensity={0.22}
-            roughness={0.2}
-            metalness={0.7}
+            color="#F97316"
+            emissive="#EA580C"
+            emissiveIntensity={0.28}
+            roughness={0.22}
+            metalness={0.68}
           />
         </mesh>
 
         {/* Wireframe outer geodesic shell */}
         <mesh scale={1.38}>
           <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.34} />
+          <meshBasicMaterial color="#FDBA74" wireframe transparent opacity={0.34} />
         </mesh>
 
         {/* Orbital rings */}
         <mesh ref={ringOneRef} rotation={[Math.PI / 2.6, 0.25, 0]}>
           <torusGeometry args={[1.82, 0.016, 16, 90]} />
-          <meshBasicMaterial color="#EF232E" transparent opacity={0.65} />
+          <meshBasicMaterial color="#F97316" transparent opacity={0.7} />
         </mesh>
 
         <mesh ref={ringTwoRef} rotation={[-Math.PI / 3.1, -0.35, 0]}>
           <torusGeometry args={[2.02, 0.012, 16, 90]} />
-          <meshBasicMaterial color="#38BDF8" transparent opacity={0.55} />
+          <meshBasicMaterial color="#FDBA74" transparent opacity={0.55} />
         </mesh>
 
         {/* Orbiting node satellites */}
         <mesh ref={satOneRef} position={[1.82, 0, 0]}>
           <sphereGeometry args={[0.1, 16, 16]} />
-          <meshStandardMaterial color="#38BDF8" emissive="#38BDF8" emissiveIntensity={0.9} />
+          <meshStandardMaterial color="#FDBA74" emissive="#FB923C" emissiveIntensity={0.9} />
         </mesh>
 
         <mesh ref={satTwoRef} position={[-1.4, 0.7, 0.8]}>
           <octahedronGeometry args={[0.13, 0]} />
-          <meshStandardMaterial color="#EF232E" emissive="#EF232E" emissiveIntensity={0.85} />
+          <meshStandardMaterial color="#F97316" emissive="#EA580C" emissiveIntensity={0.85} />
         </mesh>
       </group>
     </Float>
@@ -102,14 +102,14 @@ export default function Projects3DOrb() {
         camera={{ position: [0, 0, 5.1], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <ambientLight intensity={0.85} />
-        <directionalLight position={[4, 5, 4]} intensity={1.4} color="#FFFFFF" />
-        <pointLight position={[-4, -2, 3]} intensity={1.5} color="#8B5CF6" />
-        <pointLight position={[3, 2, -2]} intensity={1.3} color="#EF232E" />
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[4, 5, 4]} intensity={1.45} color="#FFF7ED" />
+        <pointLight position={[-4, -2, 3]} intensity={1.5} color="#F97316" />
+        <pointLight position={[3, 2, -2]} intensity={1.25} color="#FB923C" />
 
         <ArchitectureCluster pointerRef={pointerRef} />
 
-        <Sparkles count={28} scale={5} size={2} speed={0.35} opacity={0.6} color="#38BDF8" />
+        <Sparkles count={28} scale={5} size={2} speed={0.35} opacity={0.6} color="#FDBA74" />
       </Canvas>
     </div>
   );

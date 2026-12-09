@@ -39,6 +39,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const isLightPage =
     activePage === 'about' || activePage === 'skills' || activePage === 'experience';
   const isExperienceLight = activePage === 'experience';
+  const isProjectsWarm = activePage === 'projects';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -59,6 +60,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           ? 'bg-[#FAF6EE]/90 border-b border-stone-900/8 backdrop-blur-xl shadow-sm'
           : isLightPage
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
+          : isProjectsWarm
+          ? 'bg-[#0B0705]/85 border-b border-orange-500/15 backdrop-blur-xl shadow-lg shadow-black/40'
           : scrolled || activePage !== 'home'
           ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
           : 'bg-transparent'
@@ -82,6 +85,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
               isExperienceLight
                 ? 'bg-gradient-to-br from-[#D97706] to-[#B45309]'
+                : isProjectsWarm
+                ? 'bg-gradient-to-br from-[#F97316] to-[#C2410C]'
                 : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
             }`}
           >
@@ -135,7 +140,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
-                      isExperienceLight ? 'bg-[#B45309]' : 'bg-[#E51924]'
+                      isExperienceLight
+                        ? 'bg-[#B45309]'
+                        : isProjectsWarm
+                        ? 'bg-[#F97316]'
+                        : 'bg-[#E51924]'
                     }`}
                   />
                 )}

@@ -16,6 +16,7 @@ import { EducationSection } from './components/EducationSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { AchievementsPage } from './components/AchievementsPage';
 import { ContactFooterSection } from './components/ContactFooterSection';
+import { ContactPage } from './components/ContactPage';
 
 const VALID_PAGES = new Set<PageId>([
   'home',
@@ -64,6 +65,7 @@ export function App() {
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
   const isProjectsWarm = activePage === 'projects';
+  const isContactAurora = activePage === 'contact';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
@@ -76,6 +78,8 @@ export function App() {
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : isProjectsWarm
           ? 'bg-[#0B0705] border-orange-500/15 text-white'
+          : isContactAurora
+          ? 'bg-[#07080E] border-violet-500/20 text-white'
           : 'bg-[#08080A] border-white/8 text-white'
       }`}
     >
@@ -92,6 +96,8 @@ export function App() {
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
               : isProjectsWarm
               ? 'bg-white/[0.06] hover:bg-[#F97316] border-orange-500/25 text-white'
+              : isContactAurora
+              ? 'bg-white/[0.06] hover:bg-[#8B5CF6] border-violet-500/25 text-white'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
           }`}
         >
@@ -113,6 +119,8 @@ export function App() {
                 ? 'text-[#B45309]'
                 : isProjectsWarm
                 ? 'text-[#F97316]'
+                : isContactAurora
+                ? 'text-[#67E8F9]'
                 : 'text-[#E51924]'
             }
           >
@@ -135,6 +143,8 @@ export function App() {
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : isProjectsWarm
           ? 'bg-[#0B0705] border-orange-500/15 text-white'
+          : isContactAurora
+          ? 'bg-[#07080E] border-violet-500/20 text-white'
           : 'bg-[#08080A] border-white/10 text-white'
       }`}
     >
@@ -182,6 +192,8 @@ export function App() {
             ? 'bg-[#F3F3EF] text-[#111318]'
             : isProjectsWarm
             ? 'bg-[#0B0705] text-white'
+            : isContactAurora
+            ? 'bg-[#07080E] text-white'
             : 'bg-[#08080A] text-white'
         }`}
       >
@@ -295,7 +307,7 @@ export function App() {
                 transition={{ duration: 0.25 }}
               >
                 {renderStandaloneTopBar('Contact')}
-                <ContactFooterSection />
+                <ContactPage />
               </motion.div>
             )}
           </AnimatePresence>

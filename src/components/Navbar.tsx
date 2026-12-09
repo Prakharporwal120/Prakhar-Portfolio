@@ -44,6 +44,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
   const isProjectsWarm = activePage === 'projects';
+  const isContactAurora = activePage === 'contact';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -68,6 +69,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
           : isProjectsWarm
           ? 'bg-[#0B0705]/85 border-b border-orange-500/15 backdrop-blur-xl shadow-lg shadow-black/40'
+          : isContactAurora
+          ? 'bg-[#07080E]/85 border-b border-violet-500/20 backdrop-blur-xl shadow-lg shadow-black/40'
           : scrolled || activePage !== 'home'
           ? 'bg-[#08080A]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/40'
           : 'bg-transparent'
@@ -95,6 +98,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 ? 'bg-gradient-to-br from-[#D97706] to-[#B45309]'
                 : isProjectsWarm
                 ? 'bg-gradient-to-br from-[#F97316] to-[#C2410C]'
+                : isContactAurora
+                ? 'bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6]'
                 : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
             }`}
           >
@@ -154,6 +159,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                         ? 'bg-[#B45309]'
                         : isProjectsWarm
                         ? 'bg-[#F97316]'
+                        : isContactAurora
+                        ? 'bg-[#67E8F9]'
                         : 'bg-[#E51924]'
                     }`}
                   />

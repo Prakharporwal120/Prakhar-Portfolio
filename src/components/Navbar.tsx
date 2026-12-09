@@ -37,7 +37,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isLightPage = activePage === 'about' || activePage === 'skills';
-  const isSilverGlassTheme = activePage === 'experience';
+  const isMidnightTheme = activePage === 'experience';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -54,8 +54,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isSilverGlassTheme
-          ? 'bg-[#6D7076]/75 border-b border-white/25 backdrop-blur-2xl shadow-lg shadow-black/15'
+        isMidnightTheme
+          ? 'bg-[#070B18]/85 border-b border-white/10 backdrop-blur-xl shadow-lg shadow-black/30'
           : isLightPage
           ? 'bg-[#F3F3EF]/88 border-b border-black/10 backdrop-blur-xl shadow-sm'
           : scrolled || activePage !== 'home'
@@ -79,8 +79,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         >
           <span
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-              isSilverGlassTheme
-                ? 'bg-gradient-to-br from-[#38BDF8] to-[#0A84FF]'
+              isMidnightTheme
+                ? 'bg-gradient-to-br from-[#38BDF8] to-[#8B5CF6]'
                 : 'bg-gradient-to-br from-[#E51924] to-[#991018]'
             }`}
           >
@@ -134,7 +134,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
-                      isSilverGlassTheme ? 'bg-[#38BDF8]' : 'bg-[#E51924]'
+                      isMidnightTheme ? 'bg-[#38BDF8]' : 'bg-[#E51924]'
                     }`}
                   />
                 )}

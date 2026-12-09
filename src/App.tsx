@@ -55,13 +55,13 @@ export function App() {
   const currentIdx = NAV_ITEMS.findIndex((item) => item.id === activePage);
   const nextItem = currentIdx >= 0 ? NAV_ITEMS[(currentIdx + 1) % NAV_ITEMS.length] : NAV_ITEMS[0];
   const isLightPage = activePage === 'about' || activePage === 'skills';
-  const isSilverGlassTheme = activePage === 'experience';
+  const isMidnightTheme = activePage === 'experience';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
       className={`pt-24 sm:pt-28 pb-2 border-b ${
-        isSilverGlassTheme
-          ? 'bg-[#767980] border-white/25 text-white'
+        isMidnightTheme
+          ? 'bg-[#070B18] border-white/10 text-white'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : 'bg-[#08080A] border-white/8 text-white'
@@ -72,8 +72,8 @@ export function App() {
           type="button"
           onClick={() => navigateTo('home')}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
-            isSilverGlassTheme
-              ? 'bg-white/20 hover:bg-[#0A84FF] border-white/40 text-white backdrop-blur-md'
+            isMidnightTheme
+              ? 'bg-white/[0.06] hover:bg-[#38BDF8] hover:text-[#070B18] border-white/12 text-white'
               : isLightPage
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
               : 'bg-white/[0.06] hover:bg-[#E51924] border-white/12 text-white'
@@ -85,11 +85,11 @@ export function App() {
 
         <div
           className={`flex items-center gap-3 text-xs font-mono uppercase tracking-[0.18em] ${
-            isLightPage ? 'text-[#111318]/55' : 'text-white/70'
+            isLightPage ? 'text-[#111318]/55' : 'text-white/60'
           }`}
         >
           <span>Dedicated Page</span>
-          <span className={isSilverGlassTheme ? 'text-[#38BDF8]' : 'text-[#E51924]'}>/</span>
+          <span className={isMidnightTheme ? 'text-[#38BDF8]' : 'text-[#E51924]'}>/</span>
           <span className={isLightPage ? 'text-[#111318] font-semibold' : 'text-white'}>{label}</span>
         </div>
       </div>
@@ -99,8 +99,8 @@ export function App() {
   const renderStandaloneBottomNav = () => (
     <div
       className={`border-t py-10 ${
-        isSilverGlassTheme
-          ? 'bg-[#3E4147] border-white/20 text-white'
+        isMidnightTheme
+          ? 'bg-[#070B18] border-white/10 text-white'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
           : 'bg-[#08080A] border-white/10 text-white'
@@ -121,10 +121,10 @@ export function App() {
         <button
           type="button"
           onClick={() => navigateTo(nextItem.id)}
-          className={`inline-flex items-center gap-2 rounded-full text-white px-5 py-2.5 text-sm font-semibold transition-colors ${
-            isSilverGlassTheme
-              ? 'bg-[#0A84FF] hover:bg-[#1D8FE1]'
-              : 'bg-[#E51924] hover:bg-[#ff2632]'
+          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+            isMidnightTheme
+              ? 'bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#070B18]'
+              : 'bg-[#E51924] hover:bg-[#ff2632] text-white'
           }`}
         >
           <span>Next: {nextItem.label}</span>
@@ -138,8 +138,8 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div
         className={`min-h-screen flex flex-col ${
-          isSilverGlassTheme
-            ? 'bg-[#5B5E64] text-white'
+          isMidnightTheme
+            ? 'bg-[#070B18] text-white'
             : isLightPage
             ? 'bg-[#F3F3EF] text-[#111318]'
             : 'bg-[#08080A] text-white'

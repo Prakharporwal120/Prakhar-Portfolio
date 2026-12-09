@@ -14,6 +14,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ProjectsPage } from './components/ProjectsPage';
 import { EducationSection } from './components/EducationSection';
 import { AchievementsSection } from './components/AchievementsSection';
+import { AchievementsPage } from './components/AchievementsPage';
 import { ContactFooterSection } from './components/ContactFooterSection';
 
 const VALID_PAGES = new Set<PageId>([
@@ -56,14 +57,20 @@ export function App() {
   const currentIdx = NAV_ITEMS.findIndex((item) => item.id === activePage);
   const nextItem = currentIdx >= 0 ? NAV_ITEMS[(currentIdx + 1) % NAV_ITEMS.length] : NAV_ITEMS[0];
   const isLightPage =
-    activePage === 'about' || activePage === 'skills' || activePage === 'experience';
+    activePage === 'about' ||
+    activePage === 'skills' ||
+    activePage === 'experience' ||
+    activePage === 'achievements';
   const isExperienceLight = activePage === 'experience';
+  const isAchievementsFolio = activePage === 'achievements';
   const isProjectsWarm = activePage === 'projects';
 
   const renderStandaloneTopBar = (label: string) => (
     <div
       className={`pt-24 sm:pt-28 pb-2 border-b ${
-        isExperienceLight
+        isAchievementsFolio
+          ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
+          : isExperienceLight
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
@@ -77,7 +84,9 @@ export function App() {
           type="button"
           onClick={() => navigateTo('home')}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
-            isExperienceLight
+            isAchievementsFolio
+              ? 'bg-white hover:bg-[#B56D52] hover:text-white border-[#231F1D]/15 text-[#231F1D]'
+              : isExperienceLight
               ? 'bg-white hover:bg-[#B45309] hover:text-white border-stone-200 text-[#1C1917]'
               : isLightPage
               ? 'bg-white hover:bg-[#111318] hover:text-white border-black/12 text-[#111318]'
@@ -98,7 +107,9 @@ export function App() {
           <span>Dedicated Page</span>
           <span
             className={
-              isExperienceLight
+              isAchievementsFolio
+                ? 'text-[#B56D52]'
+                : isExperienceLight
                 ? 'text-[#B45309]'
                 : isProjectsWarm
                 ? 'text-[#F97316]'
@@ -116,7 +127,9 @@ export function App() {
   const renderStandaloneBottomNav = () => (
     <div
       className={`border-t py-10 ${
-        isExperienceLight
+        isAchievementsFolio
+          ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
+          : isExperienceLight
           ? 'bg-[#FAF6EE] border-stone-900/10 text-[#1C1917]'
           : isLightPage
           ? 'bg-[#F3F3EF] border-black/10 text-[#111318]'
@@ -141,7 +154,9 @@ export function App() {
           type="button"
           onClick={() => navigateTo(nextItem.id)}
           className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-            isExperienceLight
+            isAchievementsFolio
+              ? 'bg-[#B56D52] hover:bg-[#9A523B] text-white'
+              : isExperienceLight
               ? 'bg-[#B45309] hover:bg-[#92400E] text-white'
               : isProjectsWarm
               ? 'bg-[#F97316] hover:bg-[#EA580C] text-white'
@@ -159,7 +174,9 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div
         className={`min-h-screen flex flex-col ${
-          isExperienceLight
+          isAchievementsFolio
+            ? 'bg-[#F8F1E5] text-[#231F1D]'
+            : isExperienceLight
             ? 'bg-[#FAF6EE] text-[#1C1917]'
             : isLightPage
             ? 'bg-[#F3F3EF] text-[#111318]'
@@ -263,8 +280,8 @@ export function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                {renderStandaloneTopBar('Achievements')}
-                <AchievementsSection />
+                {renderStandaloneTopBar('Certifications & Participation')}
+                <AchievementsPage />
                 {renderStandaloneBottomNav()}
               </motion.div>
             )}

@@ -50,6 +50,9 @@ export interface AchievementItem {
   date?: string;
   type: 'Certification' | 'Hackathon' | 'Leadership';
   detail: string;
+  certificateImage?: string;
+  credentialMeta?: string;
+  verifyUrl?: string;
 }
 
 export interface AINode {
@@ -455,47 +458,68 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'codec',
     title: 'Full Stack Developer Certification',
-    issuer: 'Codec Technologies',
+    issuer: 'Codec Technologies Pvt. Ltd.',
     date: 'October 2025',
     type: 'Certification',
-    detail: 'Completed comprehensive training covering modern frontend, backend APIs, and full-stack web architecture.',
+    detail:
+      'Completed the 4-month AICTE & ICAC approved Full Stack Developer Intern program (21 Jun 2025 – 21 Oct 2025, Google for Education Partner).',
+    certificateImage: '/certs/codec-fullstack.jpg',
+    credentialMeta: 'AICTE & ICAC Approved · Jun–Oct 2025',
   },
   {
     id: 'edunet-cert',
     title: 'Artificial Intelligence & Data Analytics Certification',
-    issuer: 'Edunet Foundation / AICTE',
+    issuer: 'Edunet Foundation · AICTE · Shell India',
     date: 'July 2025',
     type: 'Certification',
-    detail: 'Recognized for applied machine learning, data analytics, and sustainability-oriented supervised modeling.',
+    detail:
+      'Completed 4-week internship on AI & Data Analytics focused on Green Skills under Skills4Future (16 Jun 2025 – 16 Jul 2025).',
+    certificateImage: '/certs/edunet-aicte.jpg',
+    credentialMeta: 'Student ID: STU68389d1c7f4151748540700',
   },
   {
     id: 'isp',
     title: 'Internshala Student Partner Program Certification',
     issuer: 'Internshala',
-    date: 'July 2025',
+    date: 'September 2025',
     type: 'Leadership',
-    detail: 'Represented student developer initiatives, peer outreach, and career-readiness engagements.',
+    detail:
+      'Awarded Certificate of Appreciation for ISP 51 First Training Contest, assisting peers to upskill via Internshala.',
+    certificateImage: '/certs/internshala-isp.png',
+    credentialMeta: 'Issued: 23/09/2025 · ISP 51',
   },
   {
     id: 'dalle',
-    title: 'AI Content Creation with DALL-E',
-    issuer: 'Coursera',
+    title: 'AI Content Creation with DALL-E: Visual SEO Strategy',
+    issuer: 'Coursera Project Network',
+    date: 'July 2025',
     type: 'Certification',
-    detail: 'Completed specialized coursework on generative visual AI workflows and prompt formulation.',
+    detail:
+      'Completed Coursera Project Network hands-on credential on AI visual content creation with DALL-E (Jul 3, 2025).',
+    certificateImage: '/certs/coursera-dalle.jpg',
+    credentialMeta: 'Coursera Verified · Jul 3, 2025',
+    verifyUrl: 'https://coursera.org/verify/N3SF5BQJ2PPJ',
   },
   {
     id: 'comsoc',
     title: 'ComSoc HackX 2025 Participation',
-    issuer: 'Chandigarh University',
+    issuer: 'Chandigarh University (via Unstop)',
     date: '2025',
     type: 'Hackathon',
-    detail: 'Built and presented rapid engineering prototypes under competitive hackathon constraints.',
+    detail:
+      'Participated in ComSoc HackX 2025 organised by Chandigarh University (CU), Ajitgarh, Punjab.',
+    certificateImage: '/certs/comsoc-hackx.jpg',
+    credentialMeta: 'Unstop Verified Participation',
   },
   {
     id: 'hackshift',
-    title: 'Hackshift Hackathon',
-    issuer: 'IIIT Delhi',
+    title: 'HackShift Hackathon — E-Cell',
+    issuer: 'IIIT Delhi (E-Cell)',
+    date: 'October 2026',
     type: 'Hackathon',
-    detail: 'Collaborated on problem framing, rapid prototyping, and technical pitching at IIIT Delhi.',
+    detail:
+      'Active participation in HackShift Hackathon organized by E-Cell, Indraprastha Institute of Information Technology Delhi (18 Oct 2026).',
+    certificateImage: '/certs/hackshift-iiitd.jpg',
+    credentialMeta: 'E-Cell IIIT Delhi · 18 Oct 2026',
   },
 ];

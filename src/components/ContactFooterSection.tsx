@@ -42,7 +42,7 @@ export function ContactFooterSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-16 sm:pb-20 border-b border-white/10">
           <SectionReveal className="lg:col-span-7 space-y-6">
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#EF232E] font-semibold">
-              08 · Let&apos;s Connect
+              09 · Let&apos;s Connect
             </span>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08]">
               Have an Interesting Problem to Solve?

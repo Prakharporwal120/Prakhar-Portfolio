@@ -55,6 +55,23 @@ export interface AchievementItem {
   verifyUrl?: string;
 }
 
+export interface ClientPortfolioItem {
+  id: string;
+  clientName: string;
+  clientRole: string;
+  projectTitle: string;
+  tagline: string;
+  deliveryType: string;
+  year: string;
+  summary: string;
+  highlights: string[];
+  tech: string[];
+  githubUrl: string;
+  liveUrl: string;
+  palettePreview: string[];
+  featuredMetrics: { label: string; value: string }[];
+}
+
 export interface AINode {
   id: string;
   label: string;
@@ -566,5 +583,58 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       'Attended the 14th International Conference on System Modeling & Advancement in Research Trends (SMART-2025), IEEE Conference Record No. #66937.',
     certificateImage: '/certs/ieee-smart-2025.jpg',
     credentialMeta: 'IEEE #66937 · S.No. SMART025/PE/76',
+  },
+];
+
+export const CLIENT_PORTFOLIOS: ClientPortfolioItem[] = [
+  {
+    id: 'client-prakriti',
+    clientName: 'Prakriti Jain',
+    clientRole: 'Software Developer & AI/ML Engineer',
+    projectTitle: 'Multi-Themed 3D Engineering Portfolio',
+    tagline: 'Interactive 3D Personal Brand with Studio Canvas, CAD Blueprint & Credential Vault',
+    deliveryType: 'End-to-End Client Build',
+    year: '2026',
+    summary:
+      'Designed and engineered a multi-themed 3D interactive portfolio for Prakriti Jain where every navigation chapter transforms into a bespoke visual environment — pairing React Three Fiber geometry with live interactive canvases and a verified credential vault.',
+    highlights: [
+      'Built an interactive Studio Canvas artboard on the hero with Portrait Scale, Halo Glow, Grid Overlay, and zoom controls.',
+      'Created dedicated visual worlds: Topographic About, Editorial Poster Experience, Burnt Ember 3D Projects (with live drawable Doodlr HTML5 Canvas), and Swiss Blueprint Skills across 38 technologies.',
+      'Engineered a Midnight Sapphire Credential Vault for 7 verified certificates with category filters and a keyboard-navigable lightbox, plus Print/PDF resume export.',
+    ],
+    tech: ['React 18', 'TypeScript', 'Three.js', 'React Three Fiber', 'Tailwind CSS', 'Framer Motion', 'Vite 6'],
+    githubUrl: 'https://github.com/Prakharporwal120/Portfolio-project-Prakriti',
+    liveUrl: 'https://portfolio-prakriti-nine.vercel.app',
+    palettePreview: ['#0F172A', '#EA580C', '#1E3A8A', '#D97706', '#F8F5EE'],
+    featuredMetrics: [
+      { label: 'Dedicated Worlds', value: '7 Views' },
+      { label: 'Skill Proofs', value: '38 Techs' },
+      { label: 'Deployment', value: 'Live · Vercel' },
+    ],
+  },
+  {
+    id: 'client-bhuvi',
+    clientName: 'Bhuvi Porwal',
+    clientRole: 'Event Management & Creative Curation (AAFT, Noida)',
+    projectTitle: 'Editorial Event Curation & Lookbook Portfolio',
+    tagline: 'Butter-Cream & Candlelit Gold Multi-Chapter Editorial Experience',
+    deliveryType: 'End-to-End Client Build',
+    year: '2026',
+    summary:
+      'Crafted an editorial luxury-magazine personal brand and portfolio for event curator Bhuvi Porwal, blending Butter-Cream, Deep Espresso, and Rose-Copper aesthetics with hash-synced chapter navigation and interactive stage storytelling.',
+    highlights: [
+      'Designed a split-hero editorial cover with rotating seal, scrolling discipline marquee, and an interactive 5-slide "Five Worlds of Execution" lookbook.',
+      'Built a 5-chapter Midnight Espresso & Candlelit Gold Experience archive showcasing Infinity Eventz, weddings, and Hariharan Ji’s Live Concert.',
+      'Implemented an Architectural Bento Expertise grid with modal explanations, 3D-tilt credential cards, and a two-tone Contact concierge composer.',
+    ],
+    tech: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'Lucide Icons', 'Vite 6'],
+    githubUrl: 'https://github.com/Prakharporwal120/Portfolio-Project',
+    liveUrl: 'https://bhuvi-porwal-portfolio.vercel.app',
+    palettePreview: ['#F7EED3', '#29231F', '#B47A5E', '#211C19', '#C9AE82'],
+    featuredMetrics: [
+      { label: 'Editorial Chapters', value: '6 Views' },
+      { label: 'Competency Bento', value: '9 Cards' },
+      { label: 'Deployment', value: 'Live · Vercel' },
+    ],
   },
 ];

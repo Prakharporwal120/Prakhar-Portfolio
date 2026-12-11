@@ -10,6 +10,7 @@ export type PageId =
   | 'experience'
   | 'projects'
   | 'achievements'
+  | 'clients'
   | 'contact';
 
 export interface NavItem {
@@ -24,6 +25,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'achievements', label: 'Achievements' },
+  { id: 'clients', label: 'Client Work' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -41,9 +43,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
     activePage === 'skills' ||
     activePage === 'experience' ||
     activePage === 'achievements' ||
+    activePage === 'clients' ||
     activePage === 'contact';
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
+  const isClientsBlue = activePage === 'clients';
   const isProjectsWarm = activePage === 'projects';
   const isContactSeafoam = activePage === 'contact';
 
@@ -64,6 +68,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isContactSeafoam
           ? 'bg-[#EEF6F4]/90 border-b border-[#132A26]/10 backdrop-blur-xl shadow-sm'
+          : isClientsBlue
+          ? 'bg-[#EAF3FF]/92 border-b border-[#0A2C63]/12 backdrop-blur-xl shadow-sm'
           : isAchievementsFolio
           ? 'bg-[#F8F1E5]/90 border-b border-[#231F1D]/10 backdrop-blur-xl shadow-sm'
           : isExperienceLight
@@ -95,6 +101,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-white text-sm font-bold shadow-sm transition-transform duration-300 group-hover:scale-105 ${
               isContactSeafoam
                 ? 'bg-gradient-to-br from-[#81C4B5] to-[#276B5E]'
+                : isClientsBlue
+                ? 'bg-gradient-to-br from-[#1D5BB8] to-[#0A2C63]'
                 : isAchievementsFolio
                 ? 'bg-gradient-to-br from-[#B56D52] to-[#7C412B]'
                 : isExperienceLight
@@ -156,6 +164,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full ${
                       isContactSeafoam
                         ? 'bg-[#81C4B5]'
+                        : isClientsBlue
+                        ? 'bg-[#1D5BB8]'
                         : isAchievementsFolio
                         ? 'bg-[#B56D52]'
                         : isExperienceLight

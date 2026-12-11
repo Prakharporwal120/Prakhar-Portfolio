@@ -15,6 +15,7 @@ import { ProjectsPage } from './components/ProjectsPage';
 import { EducationSection } from './components/EducationSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { AchievementsPage } from './components/AchievementsPage';
+import { ClientPortfoliosSection } from './components/ClientPortfoliosSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
 import { ContactPage } from './components/ContactPage';
 
@@ -25,6 +26,7 @@ const VALID_PAGES = new Set<PageId>([
   'experience',
   'projects',
   'achievements',
+  'clients',
   'contact',
 ]);
 
@@ -62,9 +64,11 @@ export function App() {
     activePage === 'skills' ||
     activePage === 'experience' ||
     activePage === 'achievements' ||
+    activePage === 'clients' ||
     activePage === 'contact';
   const isExperienceLight = activePage === 'experience';
   const isAchievementsFolio = activePage === 'achievements';
+  const isClientsBlue = activePage === 'clients';
   const isProjectsWarm = activePage === 'projects';
   const isContactSeafoam = activePage === 'contact';
 
@@ -73,6 +77,8 @@ export function App() {
       className={`pt-24 sm:pt-28 pb-2 border-b ${
         isContactSeafoam
           ? 'bg-[#EEF6F4] border-[#132A26]/10 text-[#132A26]'
+          : isClientsBlue
+          ? 'bg-[#EAF3FF] border-[#0A2C63]/12 text-[#0A2C63]'
           : isAchievementsFolio
           ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
           : isExperienceLight
@@ -91,6 +97,8 @@ export function App() {
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
             isContactSeafoam
               ? 'bg-white hover:bg-[#132A26] hover:text-white border-[#81C4B5]/60 text-[#132A26]'
+              : isClientsBlue
+              ? 'bg-white hover:bg-[#0A2C63] hover:text-white border-[#1D5BB8]/30 text-[#0A2C63]'
               : isAchievementsFolio
               ? 'bg-white hover:bg-[#B56D52] hover:text-white border-[#231F1D]/15 text-[#231F1D]'
               : isExperienceLight
@@ -116,6 +124,8 @@ export function App() {
             className={
               isContactSeafoam
                 ? 'text-[#276B5E]'
+                : isClientsBlue
+                ? 'text-[#1D5BB8]'
                 : isAchievementsFolio
                 ? 'text-[#B56D52]'
                 : isExperienceLight
@@ -138,6 +148,8 @@ export function App() {
       className={`border-t py-10 ${
         isContactSeafoam
           ? 'bg-[#81C4B5] border-[#132A26]/15 text-[#132A26]'
+          : isClientsBlue
+          ? 'bg-[#EAF3FF] border-[#0A2C63]/12 text-[#0A2C63]'
           : isAchievementsFolio
           ? 'bg-[#F8F1E5] border-[#231F1D]/12 text-[#231F1D]'
           : isExperienceLight
@@ -167,6 +179,8 @@ export function App() {
           className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
             isContactSeafoam
               ? 'bg-[#132A26] hover:bg-[#276B5E] text-[#EEF6F4]'
+              : isClientsBlue
+              ? 'bg-[#0A2C63] hover:bg-[#1D5BB8] text-white'
               : isAchievementsFolio
               ? 'bg-[#B56D52] hover:bg-[#9A523B] text-white'
               : isExperienceLight
@@ -189,6 +203,8 @@ export function App() {
         className={`min-h-screen flex flex-col ${
           isContactSeafoam
             ? 'bg-[#EEF6F4] text-[#132A26]'
+            : isClientsBlue
+            ? 'bg-[#EAF3FF] text-[#0A2C63]'
             : isAchievementsFolio
             ? 'bg-[#F8F1E5] text-[#231F1D]'
             : isExperienceLight
@@ -227,6 +243,10 @@ export function App() {
                 <ProjectsSection onOpenPage={() => navigateTo('projects')} />
                 <EducationSection />
                 <AchievementsSection onOpenPage={() => navigateTo('achievements')} />
+                <ClientPortfoliosSection
+                  onOpenPage={() => navigateTo('clients')}
+                  onNavigateContact={() => navigateTo('contact')}
+                />
                 <ContactFooterSection />
               </motion.div>
             )}
@@ -297,6 +317,23 @@ export function App() {
               >
                 {renderStandaloneTopBar('Certifications & Participation')}
                 <AchievementsPage />
+                {renderStandaloneBottomNav()}
+              </motion.div>
+            )}
+
+            {activePage === 'clients' && (
+              <motion.div
+                key="page-clients"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                {renderStandaloneTopBar('Client Deliveries')}
+                <ClientPortfoliosSection
+                  standalone
+                  onNavigateContact={() => navigateTo('contact')}
+                />
                 {renderStandaloneBottomNav()}
               </motion.div>
             )}

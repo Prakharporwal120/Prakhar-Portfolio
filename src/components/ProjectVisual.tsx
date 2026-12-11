@@ -15,6 +15,13 @@ const RESQ_MODES = [
   { id: 'OFFLINE', label: 'NO_NETWORK', detail: 'Wearable Local Queue Buffer + Auto-Flush' },
 ];
 
+const CRUD_OPS = [
+  { id: 'CREATE', label: 'CREATE', detail: 'Add typed student name & email to state' },
+  { id: 'READ', label: 'READ', detail: 'Render live student directory records' },
+  { id: 'UPDATE', label: 'UPDATE', detail: 'Edit selected record inline & save changes' },
+  { id: 'DELETE', label: 'DELETE', detail: 'Remove student record instantly from list' },
+];
+
 export function ProjectVisual({
   type,
   interactive = false,
@@ -24,6 +31,7 @@ export function ProjectVisual({
 }) {
   const [resolveStep, setResolveStep] = useState(2);
   const [resqMode, setResqMode] = useState(0);
+  const [crudOp, setCrudOp] = useState(0);
 
   switch (type) {
     case 'resolveai':
@@ -231,6 +239,49 @@ export function ProjectVisual({
           <span className="rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#FCD34D] px-2.5 py-1 text-[11px] font-mono shrink-0">
             Concept
           </span>
+        </div>
+      );
+
+    case 'crudapp':
+      return (
+        <div
+          className="rounded-xl bg-[#0D0D13] border border-white/12 p-3.5 space-y-2.5 shadow-lg"
+          style={{ transform: 'translateZ(20px)' }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-[10px] font-mono uppercase text-[#34D399]">Modular CRUD API</p>
+              <p className="text-xs font-semibold text-white">Create · Read · Update · Delete</p>
+            </div>
+            <span className="rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 text-[#6EE7B7] px-2.5 py-1 text-[11px] font-mono shrink-0">
+              React 19 + TS
+            </span>
+          </div>
+
+          {interactive && (
+            <div className="space-y-1.5 pt-1 border-t border-white/8">
+              <div className="flex flex-wrap gap-1.5">
+                {CRUD_OPS.map((op, idx) => (
+                  <button
+                    key={op.id}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCrudOp(idx);
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-mono transition-colors ${
+                      crudOp === idx
+                        ? 'bg-[#10B981] text-[#07080D] font-semibold'
+                        : 'bg-white/6 text-white/65 hover:text-white'
+                    }`}
+                  >
+                    {op.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] font-mono text-[#6EE7B7]">{CRUD_OPS[crudOp].detail}</p>
+            </div>
+          )}
         </div>
       );
   }

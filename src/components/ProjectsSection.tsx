@@ -245,7 +245,7 @@ export function ProjectsSection({ onOpenPage }: ProjectsSectionProps) {
         </div>
 
         {/* SUPPORTING PROJECTS GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {supporting.map((project, idx) => (
             <SectionReveal key={project.id} delay={idx * 0.06}>
               <TiltCard maxTilt={4} className="h-full">

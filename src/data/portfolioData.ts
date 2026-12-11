@@ -31,7 +31,7 @@ export interface ProjectItem {
   tech: string[];
   githubUrl: string;
   architectureSteps?: string[];
-  visualType: 'resolveai' | 'ewaste' | 'resqpulse' | 'mentormesh' | 'ticketenv' | 'khojmitra';
+  visualType: 'resolveai' | 'ewaste' | 'resqpulse' | 'mentormesh' | 'ticketenv' | 'khojmitra' | 'crudapp';
 }
 
 export interface EducationItem {
@@ -450,6 +450,33 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['AI Matching', 'Platform Architecture', 'Verification Flow'],
     githubUrl: 'https://github.com/Prakharporwal120/Khoj-Mitra',
     visualType: 'khojmitra',
+  },
+  {
+    id: 'crudapp',
+    title: 'Student CRUD Application — Modular Record Manager',
+    tagline: 'Clean Create, Read, Update & Delete Architecture in React + TypeScript',
+    category: 'Frontend · React · TypeScript',
+    theme: 'white',
+    description:
+      'Responsive student record management application built with React 19, TypeScript, and Vite, demonstrating Create, Read, Update, and Delete workflows with a modular API folder architecture.',
+    highlights: [
+      'Implemented full Create, Read, Update, and Delete student record flows with instant UI state updates.',
+      'Structured modular operation handlers across dedicated CREATE, READ, UPDATE, and DELETE folders with TypeScript interfaces.',
+      'Built lightweight responsive components using React functional hooks and Vite for fast local builds.',
+    ],
+    metrics: [
+      { label: 'Core Operations', value: '4 (CRUD)' },
+      { label: 'Stack', value: 'React 19 + TS' },
+    ],
+    tech: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Modular API'],
+    githubUrl: 'https://github.com/Prakharporwal120/CRUD_OPERATION',
+    architectureSteps: [
+      'User enters student name and email in the Create form',
+      'Modular CREATE handler validates & appends typed student record',
+      'READ view renders live student directory with instant state sync',
+      'UPDATE & DELETE handlers edit or remove selected records cleanly',
+    ],
+    visualType: 'crudapp',
   },
 ];
 

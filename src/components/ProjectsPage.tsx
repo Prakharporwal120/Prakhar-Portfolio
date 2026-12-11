@@ -18,10 +18,11 @@ const PROJECT_GROUPS: Record<string, FilterKey> = {
   mentormesh: 'agentic',
   ticketenv: 'eval',
   khojmitra: 'eval',
+  crudapp: 'fullstack',
 };
 
 const FILTER_TABS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All Works (6)' },
+  { key: 'all', label: 'All Works (7)' },
   { key: 'agentic', label: 'Agentic AI & RAG' },
   { key: 'ml', label: 'Machine Learning' },
   { key: 'fullstack', label: 'Full Stack & IoT' },
@@ -34,7 +35,7 @@ const TICKER_ITEMS = [
   '~35% RAG LATENCY REDUCTION',
   '16 LIFELINK PYTEST SCENARIOS',
   '50 MENTORMESH BACKEND TESTS',
-  '6 VERIFIED GITHUB REPOSITORIES',
+  '7 VERIFIED GITHUB REPOSITORIES',
 ];
 
 export function ProjectsPage() {
@@ -107,7 +108,7 @@ export function ProjectsPage() {
 
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] border border-white/12 px-4 py-2.5 text-xs font-mono text-white/85">
                   <Layers className="w-3.5 h-3.5 text-[#FB923C]" />
-                  <span>6 Verified Repositories · Click Any Box for Details</span>
+                  <span>7 Verified Repositories · Click Any Box for Details</span>
                 </div>
               </div>
             </div>
@@ -329,9 +330,10 @@ export function ProjectsPage() {
             const spanClass =
               project.id === 'resqpulse'
                 ? 'lg:col-span-7'
-                : project.id === 'ewaste'
+                : project.id === 'ewaste' ||
+                  (project.id === 'crudapp' && activeFilter === 'fullstack')
                 ? 'lg:col-span-5'
-                : 'lg:col-span-4';
+                : 'lg:col-span-6';
 
             return (
               <SectionReveal key={project.id} delay={idx * 0.06} className={spanClass}>

@@ -57,6 +57,12 @@ const PROJECT_DEEP_INFO: Record<string, ProjectDeepInfo> = {
     architectureNote:
       'Platform architecture connecting lost/found item reports with AI matching suggestions, secure communication, and an optional verified handover workflow.',
   },
+  crudapp: {
+    problem:
+      'Managing student records cleanly on the frontend requires clear separation of CRUD state transitions and strongly typed data models.',
+    architectureNote:
+      'Modular React 19 + TypeScript application organized into dedicated CREATE, READ, UPDATE, and DELETE API handler directories with typed interfaces and Vite bundling.',
+  },
 };
 
 interface ProjectModalProps {
